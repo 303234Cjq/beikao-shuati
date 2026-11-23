@@ -200,6 +200,23 @@ nav.tab a.on b{color:var(--acc)}
     {w:3,focus:'线性代数全科 ｜ 三相、耦合电感、二端口',paper:'第 3 周小测 · 线代为主 + 三相耦合二端口',mods:'数学 模块9/2/6 · 电路 模块7/6/12'},
     {w:4,focus:'全科综合 + 真题套卷 ｜ 复频域与整卷',paper:'预测卷 A / B（全真 150 分钟）',mods:'数学 全部模块 · 电路 模块10 + 整套'}
   ];
+  var DAYMODS=[
+    ['模块1 极限与连续','模块1 电路模型与定律'],['模块2 导数与微分','模块2 等效变换'],
+    ['模块4 不定积分','模块3 一般分析法'],['模块5 定积分及其应用','模块4 电路定理'],
+    ['模块2 导数与微分','模块9 一阶动态电路'],['模块3 中值定理与导数应用','模块5 正弦稳态'],
+    ['模块1 极限与连续','模块4 电路定理'],['模块6 常微分方程','模块9 一阶动态电路'],
+    ['模块6 常微分方程','模块5 正弦稳态'],['模块5 定积分及其应用','模块5 正弦稳态'],
+    ['模块8 二重积分','模块6 耦合电感与变压器'],['模块7 多元函数微分学','模块7 三相电路'],
+    ['模块8 二重积分','模块10 复频域分析'],['模块6 常微分方程','模块12 二端口网络'],
+    ['模块9 线性代数','模块7 三相电路'],['模块9 线性代数','模块6 耦合电感与变压器'],
+    ['模块9 线性代数','模块12 二端口网络'],['模块9 线性代数','模块10 复频域分析'],
+    ['模块2 导数与微分','模块11 方程的矩阵形式'],['模块3 中值定理与导数应用','模块13 非线性电路'],
+    ['模块9 线性代数','模块1 电路模型与定律'],['模块5 定积分及其应用','模块2 等效变换'],
+    ['模块8 二重积分','模块3 一般分析法'],['模块6 常微分方程','模块4 电路定理'],
+    ['模块7 多元函数微分学','模块9 一阶动态电路'],['模块9 线性代数','模块5 正弦稳态'],
+    ['模块1 极限与连续','模块7 三相电路'],['模块2 导数与微分','模块12 二端口网络'],
+    ['模块4 不定积分','模块10 复频域分析'],['模块5 定积分及其应用','模块14 题型专项']
+  ];
   var WEEKMODS=[
     {math:'模块1 极限与连续', ee:'模块3 一般分析法'},
     {math:'模块6 常微分方程', ee:'模块9 一阶动态电路'},
@@ -241,9 +258,11 @@ nav.tab a.on b{color:var(--acc)}
       b.setAttribute('data-i',i);
       b.setAttribute('role','checkbox');
       b.setAttribute('aria-checked',on?'true':'false');
-      var wm=WEEKMODS[weekOf(curDay)];
+      var dm=DAYMODS[Math.min(29,curDay)];
+      var wm={math:dm[0], ee:dm[1]};
       var link='';
-      if(i===0||i===1){ link='practice.html?n=15&module='+encodeURIComponent(wm.math); }
+      if(i===0){ link='practice.html?n=15&type=choice&module='+encodeURIComponent(wm.math); }
+      else if(i===1){ link='practice.html?n=2&type=calc&module='+encodeURIComponent(wm.math); }
       else if(i===2){ link='practice.html?n=12&module='+encodeURIComponent(wm.ee); }
       else if(i===3){ link='drill.html?set=reading'; }
       else if(i===4){ link='drill.html?set=writing'; }
@@ -259,7 +278,8 @@ nav.tab a.on b{color:var(--acc)}
     $('hBar').style.width=Math.round(done/TASKS.length*100)+'%';
     var wk=weekOf(curDay);
     $('hWeek').textContent='第 '+(wk+1)+' 周';
-    $('tip').textContent='本周主攻：'+WEEKS[wk].focus;
+    var dm=DAYMODS[Math.min(29,curDay)];
+    $('tip').textContent='今日模块：'+dm[0]+' ｜ '+dm[1]+'　本周主线：'+WEEKS[wk].focus;
     $('paperInfo').innerHTML='<b>'+WEEKS[wk].paper+'</b><div class="note">'+WEEKS[wk].mods+'</div>';
   }
 
