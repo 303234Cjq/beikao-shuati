@@ -77,45 +77,85 @@ a{color:var(--acc)}
   function cleanOpt(o){return String(o).replace(/^\s*[A-DＡ-Ｄ]\s*[\.、．:：\)]\s*/,'');}
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 
+  function applyType(rows){
+    if(wantType==='choice'){ var c=rows.filter(function(q){return (q.type||'')==='选择题';}); if(c.length>=5) return c; }
+    if(wantType==='calc'){ var k=rows.filter(function(q){return (q.type||'')!=='选择题';}); if(k.length>=2) return k; }
+    return rows;
+  }
+  function begin(rows, titleText){
+    rows=applyType(rows);
+    S.pool=rows.length; S.rows=rows; S.wantN=wantN;
+    $('hTitle').textContent=titleText+(wantType==='choice'?' · 选择题':(wantType==='calc'?' · 大题':''));
+    $('hToday').textContent=(S.today[todayKey()]||{}).n||0;
+    pickBatch(rows, wantN, 0);
+    renderQ();
+  }
+
   fetch('practice/index.json?t='+Date.now()).then(function(r){return r.json();}).then(function(idx){
+    window.__IDX=idx;
     if(!wantMod){ renderPicker(idx); return; }
+    if(wantMod==='all'||wantMod==='全部'){
+      S.mod='全部题库';
+      Promise.all(idx.map(function(x){ return fetch(x.file+'?t='+Date.now()).then(function(r){return r.json();}); }))
+        .then(function(arrs){
+          var rows=[]; arrs.forEach(function(a){ rows=rows.concat(a); });
+          begin(rows, '全部题库混排');
+        });
+      return;
+    }
     var hit=idx.filter(function(x){return x.module===wantMod||x.module.indexOf(wantMod)>=0;})[0];
     if(!hit){ renderPicker(idx,'没找到模块：'+wantMod); return; }
     S.mod=hit.module;
     fetch(hit.file+'?t='+Date.now()).then(function(r){return r.json();}).then(function(all){
-      var rows=all;
-      if(wantType==='choice'){ var c=rows.filter(function(q){return (q.type||'')==='选择题';}); if(c.length>=5) rows=c; }
-      else if(wantType==='calc'){ var k=rows.filter(function(q){return (q.type||'')!=='选择题';}); if(k.length>=2) rows=k; }
-      S.pool=rows.length; S.rows=rows; S.wantN=wantN;
-      pickBatch(rows, wantN, 0);
-      $('hTitle').textContent=hit.module+(wantType==='choice'?' · 选择题':(wantType==='calc'?' · 大题':''));
-      $('hToday').textContent=(S.today[todayKey()]||{}).n||0;
-      renderQ();
+      begin(all, hit.module);
     });
   }).catch(function(e){
     $('main').innerHTML='<div class="card">题库加载失败：'+esc(e.message)+'</div>';
   });
 
+  // 轮换：把整个模块的题排成一个固定顺序的"牌堆"，每次从上次位置继续取，取完回到开头
+  var DK='practice_deck_v1';
+  function deckStore(){ try{ return JSON.parse(localStorage.getItem(DK)||'{}'); }catch(e){ return {}; } }
+  function saveDeck(d){ try{ localStorage.setItem(DK, JSON.stringify(d)); }catch(e){} }
+  function hash(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+  function buildOrder(rows){
+    var rnd=seedRand(hash(S.mod));
+    var a=rows.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
   function pickBatch(rows, n, salt){
-    var seen=seenList();
-    var unseen=rows.filter(function(q){return seen.indexOf(q.id)<0;});
-    var used=rows.filter(function(q){return seen.indexOf(q.id)>=0;});
-    var rnd=seedRand(daySeed()+salt*7919+rows.length);
-    unseen.sort(function(){return rnd()-0.5;});
-    used.sort(function(a,b){return seen.indexOf(a.id)-seen.indexOf(b.id);});
-    var order=unseen.concat(used);
-    S.list = n? order.slice(0,n) : order;
+    var store=deckStore(), key=S.mod;
+    var ids=rows.map(function(q){ return q.id; });
+    var ent=store[key];
+    if(!ent || !ent.order || ent.order.length!==ids.length || ent.order.slice().sort().join()!==ids.slice().sort().join()){
+      ent={ order: buildOrder(rows).map(function(q){ return q.id; }), pos: 0 };
+      store[key]=ent;
+    }
+    if(salt) ent.pos=(ent.pos + (n||1)) % ent.order.length;   // “换一批”后再前进一批
+    var total=rows.length, take=Math.min(n||total, total);
+    var picked=[];
+    var cursor=ent.pos;
+    for(var i=0;i<take;i++){ picked.push(ent.order[(cursor+i)%total]); }
+    ent.pos=(cursor+take)%total;                                // 记下轮换位置
+    store[key]=ent; saveDeck(store);
+    var byId={}; rows.forEach(function(q){ byId[q.id]=q; });
+    S.list=picked.map(function(id){ return byId[id]; }).filter(Boolean);
     S.answered={}; S.revealed={}; S.idx=0;
+    S.cycle=Math.floor(ent.pos/take)+1;
     updateSub();
   }
   function updateSub(){
-    var seen=seenList(), done=seen.filter(function(id){return true;}).length;
-    var real=Math.min(done, S.pool);
-    $('hSub').textContent=(S.mod.indexOf('电路')>=0?'811 电路':'数学二')+' · 本模块已练 '+real+'/'+S.pool+' · 本轮 '+S.list.length+' 题';
+    var pos=(deckStore()[S.mod]||{}).pos||0;
+    var pct=S.pool?Math.round(pos/S.pool*100):0;
+    $('hSub').textContent=(S.mod.indexOf('电路')>=0?'811 电路':'数学二')+' · 共 '+S.pool+' 题 · 轮换进度 '+pct+'% · 本轮 '+S.list.length+' 题（做完一轮自动重来）';
   }
   function renderPicker(idx,msg){
     var h='<div class="card"><b>选一个模块开始</b>'+(msg?'<div class="meta" style="color:#b91c1c">'+esc(msg)+'</div>':'')+'</div>';
     h+='<div class="card">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)">'+
+       '<span><b>全部题库混排</b> <span class="meta">数学+电路一起轮换</span></span>'+
+       '<a class="btn" style="padding:6px 12px;font-size:13px" href="practice.html?module=all&n=15">练 15 题</a></div>';
     idx.forEach(function(x){
       h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)">'+
          '<span>'+esc(x.module)+' <span class="meta">'+x.n+' 题</span></span>'+
@@ -165,7 +205,7 @@ a{color:var(--acc)}
             else if(x.getAttribute('data-l')===picked)x.classList.add('wrong');
           });
           if(!S.answered[S.idx]){S.answered[S.idx]=true; bumpToday();}
-          markSeen(q.id); updateSub();
+          updateSub();
           if(picked!==ans)showSol();
           else showHintOnly();
         } else { showSol(); }
@@ -185,7 +225,7 @@ a{color:var(--acc)}
   }
   function showSol(){
     var q=S.list[S.idx], old=$('solPanel'); if(old)old.remove();
-    markSeen(q.id); updateSub();
+    updateSub();
     var d=document.createElement('div'); d.className='panel'; d.id='solPanel';
     var ans=String(q.answer||'');
     var body=(q.sol||[]).map(function(s){return '<p>'+s+'</p>';}).join('')||'<p>（本题暂无解析）</p>';
