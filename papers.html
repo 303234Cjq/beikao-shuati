@@ -102,6 +102,10 @@ nav.tab a.on{color:var(--acc)}
     <h2>选择一套开始</h2>
     <div class="meta" style="font-size:12.5px">周测 20 题 / 100 分 / 60 分钟 · 预测卷 40 题 / 100 分 / 150 分钟。交卷自动判分并展开解析。</div>
   </div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <span style="font-size:13.5px">历史成绩与逐题解析</span>
+    <a class="btn ghost" href="records.html">查看记录</a>
+  </div>
   <div id="list"></div>
   <div class="card hist" id="hist" style="display:none"></div>
 </main>
@@ -152,6 +156,13 @@ nav.tab a.on{color:var(--acc)}
 
   fetch('papers.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
     papers=d; renderList(); renderHist();
+    try{
+      var wantPaper=new URLSearchParams(location.search).get('paper');
+      if(wantPaper){
+        var hit=papers.filter(function(x){return x.id===wantPaper;})[0];
+        if(hit){ setTimeout(function(){ start(wantPaper,null); },60); }
+      }
+    }catch(e){}
   }).catch(function(){ $('list').innerHTML='<div class="card">papers.json 加载失败，请刷新。</div>'; });
 
   function renderList(){
@@ -270,7 +281,14 @@ nav.tab a.on{color:var(--acc)}
     var score=Math.round(right*cur.perScore*10)/10;
     var d=new Date(), ds=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
     cfg.history=cfg.history||[];
-    cfg.history.push({date:ds,title:cur.title,score:score,right:right,total:cur.total});
+    var usedSec=cur.minutes*60-Math.max(0,left);
+    cfg.history.push({
+      ts:Date.now(), date:ds, title:cur.title, score:score, right:right, total:cur.total,
+      paperId:cur.id.replace('-retry',''), retry:/-retry$/.test(cur.id),
+      used:usedSec, perScore:cur.perScore,
+      qids:cur.questions.map(function(q){return q.id;}),
+      ans:Object.assign({},answers)
+    });
     if(cfg.history.length>30)cfg.history=cfg.history.slice(-30);
     save();
 
