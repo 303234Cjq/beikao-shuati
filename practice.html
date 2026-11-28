@@ -102,7 +102,7 @@ a{color:var(--acc)}
     if(!wantMod){ renderPicker(idx); return; }
     var hit=idx.filter(function(x){return x.module===wantMod||x.module.indexOf(wantMod)>=0;})[0];
     if(!hit){ renderPicker(idx,'没找到模块：'+wantMod); return; }
-    S.mod=hit.module;
+    S.mod=hit.module; S.subject=hit.subject;
     fetch(hit.file+'?t='+Date.now()).then(function(r){return r.json();}).then(function(all){
       begin(all, hit.module);
     });
@@ -156,7 +156,7 @@ a{color:var(--acc)}
   }
   function updateSub(){
     if(S.teach){ $('hSub').textContent=S.mod+' · 配套 '+S.list.length+' 题'; return; }
-    $('hSub').textContent=(S.mod.indexOf('电路')>=0?'811 电路':'数学二')+' · '+S.mod+' · 共 '+S.pool+' 题 · 本轮 '+S.list.length+' 题';
+    $('hSub').textContent=((S.subject||'math')==='ee'?'811 电路':'数学二')+' · '+S.mod+' · 共 '+S.pool+' 题 · 本轮 '+S.list.length+' 题';
   }
   function renderPicker(idx,msg){
     var h='<div class="card"><b>选一个模块开始</b>'+(msg?'<div class="meta" style="color:#b91c1c">'+esc(msg)+'</div>':'')+'</div>';

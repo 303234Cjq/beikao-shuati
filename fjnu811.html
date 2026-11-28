@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>福理工 811 真题结构 & 复习权重</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--warn:#b45309;--bad:#b91c1c}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC",sans-serif;padding-bottom:30px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:12px 14px 13px;border-radius:0 0 18px 18px}
+.hdr h1{font-size:17px;margin:0 0 2px;font-weight:600}
+.hdr .sub{font-size:12px;opacity:.86}
+main{max-width:800px;margin:auto;padding:10px 12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0}
+h2{font-size:14.5px;margin:0 0 8px;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}
+th{color:var(--muted);font-weight:600;font-size:12.5px}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 9px;background:var(--acc2);color:var(--acc)}
+.tag.hot{background:#fdecec;color:var(--bad)}
+.tag.mid{background:#fdf3e7;color:var(--warn)}
+.tag.low{background:#eef1f5;color:var(--muted)}
+.note{font-size:12.8px;color:var(--muted)}
+ul,ol{margin:6px 0 0 20px;padding:0}
+li{margin:5px 0}
+a.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;padding:10px 15px;border-radius:11px;font-size:14px;margin-top:8px}
+.warn{background:#fff7e6;border-left:4px solid #e0a030;border-radius:9px;padding:10px 12px;font-size:13px}
+</style></head><body>
+<header class="hdr">
+  <h1>福理工 811 真题结构 & 复习权重</h1>
+  <div class="sub">基于 2016–2025 卷的结构分析 · 不含原题内容</div>
+</header>
+<main>
+
+<div class="card">
+  <h2>一、卷面结构（以 2024 卷为样本）</h2>
+  <table>
+    <tr><th style="width:34%">部分</th><th style="width:22%">分值</th><th>说明</th></tr>
+    <tr><td>选择题</td><td class="n"><b>80</b></td><td>16 题 × 5 分</td></tr>
+    <tr><td>计算题</td><td class="n"><b>70</b></td><td>大题，按步骤给分</td></tr>
+    <tr><td>总分 / 时长</td><td class="n">150</td><td>180 分钟</td></tr>
+  </table>
+  <div class="warn" style="margin-top:10px"><b>选择题占 53%</b>，比多数院校高。也就是说：<b>概念 + 速算</b>就是主战场，不是靠压轴大题拉分。你现在"进度堪忧"的状态，优先保这 80 分。</div>
+</div>
+
+<div class="card">
+  <h2>二、高频考点清单（按 2024 卷选择题归纳）</h2>
+  <table>
+    <tr><th style="width:40%">考点</th><th style="width:18%">热度</th><th>为什么值钱</th></tr>
+    <tr><td>电源与元件性质判断</td><td><span class="tag hot">必考</span></td><td>独立源/受控源、电感电容的"供能还是储能"，一句话判断</td></tr>
+    <tr><td>电表改装（串并联电阻）</td><td><span class="tag hot">必考</span></td><td>分压分流公式一算就出，30 秒题</td></tr>
+    <tr><td>功率因数与补偿</td><td><span class="tag hot">必考</span></td><td>并电容提高 $\cos\varphi$，问无功怎么变</td></tr>
+    <tr><td>RLC 谐振（求参数、求电抗比）</td><td><span class="tag hot">必考</span></td><td>$\omega_0=\frac{1}{\sqrt{LC}}$，谐振时 $X_L=X_C$</td></tr>
+    <tr><td>含受控源的输入阻抗</td><td><span class="tag hot">必考</span></td><td>外加电源法，$Z_{in}=u/i$</td></tr>
+    <tr><td>三相电路（含开关切换）</td><td><span class="tag hot">必考</span></td><td>先化单相；开关动作用"换路前后分别算"</td></tr>
+    <tr><td>非正弦的功率与有效值</td><td><span class="tag mid">高频</span></td><td>只背 $U=\sqrt{U_0^2+\sum U_k^2}$、$Q=\sum U_kI_k\sin\varphi_k$</td></tr>
+    <tr><td>一阶动态换路瞬间</td><td><span class="tag hot">必考</span></td><td>求 $u(0^+)$ 与 $\frac{du_C}{dt}\big|_{0^+}$，考换路定则</td></tr>
+    <tr><td>含理想二极管的非线性电路</td><td><span class="tag mid">高频</span></td><td>先假设导通/截止，再验电流方向</td></tr>
+    <tr><td>二端口参数条件（互易/对称）</td><td><span class="tag hot">必考</span></td><td>记住 $Z_{12}=Z_{21}$、$AD-BC=1$ 就能秒选</td></tr>
+    <tr><td>关联矩阵 / 降阶关联矩阵</td><td><span class="tag mid">高频</span></td><td>只考"秩 = $n-1$"和元素取值</td></tr>
+    <tr><td>复频域（拉氏变换与初值）</td><td><span class="tag low">偶考</span></td><td>背 6 个变换对 + 初值/终值定理</td></tr>
+  </table>
+  <p class="note">注：上表是对 2024 卷前两页选择题的归纳；2016–2023 的分布未逐页统计。我把 12 个主题都在题库里配了练题，见下。</p>
+</div>
+
+<div class="card">
+  <h2>三、复习权重：相对通用计划怎么调</h2>
+  <table>
+    <tr><th style="width:40%">模块</th><th style="width:20%">原计划</th><th>按真题调整为</th></tr>
+    <tr><td>正弦稳态 + 谐振</td><td class="n">16 天里 2 天</td><td><b>加重到 4–5 天</b>（选择题主力）</td></tr>
+    <tr><td>一阶动态</td><td class="n">2 天</td><td><b>加重到 3 天</b>（换路瞬间必考）</td></tr>
+    <tr><td>三相</td><td class="n">2 天</td><td>保持 2–3 天</td></tr>
+    <tr><td>二端口 + 矩阵形式</td><td class="n">3 天</td><td><b>加重概念速记</b>（条件类，性价比高）</td></tr>
+    <tr><td>非线性</td><td class="n">1 天</td><td>保持 1 天（会判断二极管通断即可）</td></tr>
+    <tr><td>非正弦</td><td class="n">1 天</td><td>压缩到 <b>半天</b>，只背有效值与功率</td></tr>
+    <tr><td>复频域</td><td class="n">2 天</td><td>压缩到 <b>1 天</b>，背变换对 + 初终值</td></tr>
+    <tr><td>耦合电感/变压器</td><td class="n">2 天</td><td>看 2016–2023 是否常考，再定</td></tr>
+  </table>
+  <p class="note">核心逻辑：选择题 80 分里，谐振、功率因数、二端口条件、矩阵秩、电表改装这几类都是"背了就会、不背就丢"的题，投入产出比远高于大题难题。</p>
+</div>
+
+<div class="card">
+  <h2>四、真题怎么用（一周一套，别刷完）</h2>
+  <ol>
+    <li><b>限时 180 分钟</b>做整卷，先做选择题（55 分钟内）。</li>
+    <li><b>只判选择题</b>，算正确率：&lt;60% → 回模块补；60–75% → 按错题归因补；&gt;75% → 进下一套。</li>
+    <li><b>错因一句话</b>记下来，不抄题（例："谐振时以为 $X_L\ne X_C$"）。</li>
+    <li><b>回模块练 10 题</b>：用下面入口，选对应模块。</li>
+    <li>一套卷至少消化 3 天，再开下一套。</li>
+  </ol>
+  <a class="btn" href="practice.html?set=method">先看方法精讲</a>
+  <a class="btn" href="practice.html" style="background:#2b6394">按模块刷题</a>
+</div>
+
+<div class="card">
+  <h2>五、这批资料怎么放</h2>
+  <ul>
+    <li>原卷（2016–2025）已在你的电脑本地，<b>没有上传到公开站点</b>——避免整卷公开传播的问题。</li>
+    <li>做题时用本地 PDF（电脑上做，纸笔演算），对答案用同目录的"解析"文件。</li>
+    <li>如果你希望外传/备份，建议放私有网盘或私有仓库，别放公开仓库。</li>
+  </ul>
+</div>
+
+</main>
+<script>
+(function(){
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+  else { var n=0; var t=setInterval(function(){ if(window.MathJax&&MathJax.typesetPromise){clearInterval(t);MathJax.typesetPromise();} if(++n>60)clearInterval(t); },250); }
+})();
+</script></body></html>
