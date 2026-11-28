@@ -5,7 +5,7 @@
 <script>
 window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="(function(){var s=document.createElement('script');s.async=true;s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';document.head.appendChild(s);})()"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--bad:#b91c1c;--warn:#b45309}
@@ -65,7 +65,7 @@ a{color:var(--acc)}
   function bumpToday(){S.today[todayKey()].n=(S.today[todayKey()].n||0)+1;save();$('hToday').textContent=S.today[todayKey()].n;}
 
   function qs(k){var m=new RegExp('[?&]'+k+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';}
-  var wantMod=qs('module'), wantN=parseInt(qs('n')||'0',10), wantType=qs('type');
+  var wantMod=qs('module'), wantN=parseInt(qs('n')||'0',10), wantType=qs('type'), wantSet=qs('set');
   try{ S.seen=JSON.parse(localStorage.getItem(SK)||'{}'); }catch(e){ S.seen={}; }
   function seenList(){ return S.seen[S.mod]||(S.seen[S.mod]=[]); }
   function markSeen(id){ var a=seenList(); if(a.indexOf(id)<0){ a.push(id); try{localStorage.setItem(SK,JSON.stringify(S.seen));}catch(e){} } }
@@ -75,6 +75,11 @@ a{color:var(--acc)}
   function daySeed(){ var d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
 
   function cleanOpt(o){return String(o).replace(/^\s*[A-DＡ-Ｄ]\s*[\.、．:：\)]\s*/,'');}
+  function typesetAll(tries){
+    tries=tries||0;
+    if(window.MathJax && MathJax.typesetPromise){ try{MathJax.typesetPromise();}catch(e){} return; }
+    if(tries<60) setTimeout(function(){typesetAll(tries+1);},250);
+  }
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 
   function applyType(rows){
@@ -91,6 +96,7 @@ a{color:var(--acc)}
     renderQ();
   }
 
+  if(wantSet==='method'){ loadMethods(); return; }
   fetch('practice/index.json?t='+Date.now()).then(function(r){return r.json();}).then(function(idx){
     window.__IDX=idx;
     if(!wantMod){ renderPicker(idx); return; }
@@ -104,6 +110,40 @@ a{color:var(--acc)}
     $('main').innerHTML='<div class="card">题库加载失败：'+esc(e.message)+'</div>';
   });
 
+  var METHODS=[];
+  function loadMethods(){
+    fetch('practice/methods.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      METHODS=d; renderMethodList();
+    }).catch(function(e){
+      $('main').innerHTML='<div class="card">方法数据加载失败：'+esc(e.message)+'</div>';
+    });
+  }
+  function renderMethodList(){
+    $('hTitle').textContent='方法精讲';
+    $('hSub').textContent=METHODS.length+' 个高频方法 · 先看套路再练题';
+    var h='<div class="card"><b>怎么用</b><div class="meta">每个方法：先读 4–5 条套路 → 立刻做 10 道配套题 → 错题回看套路。套路看懂了再做题，比直接做题快一倍。</div></div>';
+    METHODS.forEach(function(m,i){
+      h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">'+
+         '<div><b style="font-size:15px">'+esc(m.title)+'</b><div class="meta">'+esc(m.summary||'')+'</div>'+
+         '<div class="meta">'+m.teach.length+' 条要点 · '+m.n+' 道配题</div></div>'+
+         '<button class="btn" data-m="'+i+'" style="white-space:nowrap">开始</button></div></div>';
+    });
+    $('main').innerHTML=h;
+    [].forEach.call($('main').querySelectorAll('button[data-m]'),function(b){
+      b.onclick=function(){ startMethod(+b.getAttribute('data-m')); };
+    });
+    document.querySelector('.actbar').style.display='none';
+  }
+  function startMethod(i){
+    var m=METHODS[i]; if(!m) return;
+    S.mod='方法：'+m.title;
+    S.teach=m.teach; S.pool=m.n; S.rows=m.questions; S.wantN=0;
+    document.querySelector('.actbar').style.display='grid';
+    pickBatch(m.questions, m.questions.length, 0);
+    $('hTitle').textContent=m.title;
+    renderQ();
+  }
+
   // 每次进入/换一批：把本模块题目随机洗牌，取前 n 道。不做顺序记录，允许重复出现，
   // 但一次练习只用一个模块，绝不跨模块混排。
   function pickBatch(rows, n, salt){
@@ -115,11 +155,15 @@ a{color:var(--acc)}
     updateSub();
   }
   function updateSub(){
+    if(S.teach){ $('hSub').textContent=S.mod+' · 配套 '+S.list.length+' 题'; return; }
     $('hSub').textContent=(S.mod.indexOf('电路')>=0?'811 电路':'数学二')+' · '+S.mod+' · 共 '+S.pool+' 题 · 本轮 '+S.list.length+' 题';
   }
   function renderPicker(idx,msg){
     var h='<div class="card"><b>选一个模块开始</b>'+(msg?'<div class="meta" style="color:#b91c1c">'+esc(msg)+'</div>':'')+'</div>';
     h+='<div class="card">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)">'+
+       '<span><b>方法精讲</b> <span class="meta">KCL/KVL、节点法、戴维南、三要素 · 先教后练</span></span>'+
+       '<a class="btn" href="practice.html?set=method" style="padding:6px 12px;font-size:13px">进入</a></div>';
     idx.forEach(function(x){
       h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)">'+
          '<span>'+esc(x.module)+' <span class="meta">'+x.n+' 题</span></span>'+
@@ -145,6 +189,14 @@ a{color:var(--acc)}
       });
       h+='</div>';
     }
+    if(S.teach && S.teach.length){
+      var tp='<div class="card" style="background:#fbfdff;border-color:#cfe0ef"><div style="font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:6px">方法要点（做题前看一遍）</div>';
+      S.teach.forEach(function(t){
+        tp+='<div style="padding:6px 0;border-top:1px dashed var(--line)"><b style="font-size:13.5px">'+esc(t.h)+'</b><div style="font-size:13.5px;color:#33405a">'+t.t+'</div></div>';
+      });
+      tp+='</div>';
+      h=tp+h;
+    }
     $('main').innerHTML=h;
     $('hBar').style.width=Math.round((S.idx+1)/S.list.length*100)+'%';
     $('prevBtn').disabled=S.idx===0;
@@ -153,7 +205,7 @@ a{color:var(--acc)}
     if(S.revealed[S.idx]==='hint')showHint();
     if(S.revealed[S.idx]==='sol')showSol();
     bindOpts();
-    if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+    typesetAll();
     window.scrollTo(0,0);
   }
 
@@ -185,7 +237,7 @@ a{color:var(--acc)}
     $('main').appendChild(d);
     S.revealed[S.idx]='hint';
     $('hintBtn').textContent='收起提示';
-    if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+    typesetAll();
   }
   function showSol(){
     var q=S.list[S.idx], old=$('solPanel'); if(old)old.remove();
@@ -199,7 +251,7 @@ a{color:var(--acc)}
     $('main').appendChild(d);
     S.revealed[S.idx]='sol';
     $('hintBtn').textContent='只看提示';
-    if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+    typesetAll();
   }
 
   document.addEventListener('click',function(e){
