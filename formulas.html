@@ -1,0 +1,297 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>公式手册 · 数学二 / 811 电路</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--warn:#b45309;--bad:#b91c1c}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC",sans-serif;padding-bottom:30px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:12px 14px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(31,78,121,.2)}
+.hdr h1{font-size:17px;margin:0 0 2px;font-weight:600}
+.hdr .sub{font-size:12px;opacity:.85}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:var(--acc);font-weight:600}
+.search{margin-top:10px;width:100%;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px}
+main{max-width:800px;margin:auto;padding:10px 12px 16px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sec h2{font-size:14.5px;margin:0 0 8px;color:var(--acc);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h2 span{font-size:11.5px;color:var(--muted);font-weight:400}
+.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start;min-width:0}
+.row:last-child{border-bottom:0}
+.k{flex:0 0 34%;min-width:0;font-size:13.5px;color:var(--muted)}
+.v{flex:1 1 0%;min-width:0;font-size:14px;overflow-x:auto;overflow-y:hidden;overflow-wrap:anywhere}
+.v mjx-container{display:block;max-width:100%!important;overflow-x:auto;overflow-y:hidden}
+@media(max-width:540px){.row{display:block}.k{flex:none;margin-bottom:2px}}
+.hack .row{display:block}
+.hack b{display:block;margin-bottom:2px}
+.hack .why{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 8px;margin-right:6px}
+.tag.must{background:#fdecec;color:var(--bad)}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.hidden{display:none}
+.up{position:fixed;right:14px;bottom:18px;background:var(--acc);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(31,78,121,.3)}
+</style></head><body>
+<header class="hdr">
+  <h1>公式手册</h1>
+  <div class="sub" id="sub">数学二 + 811 电路 · 考前只看这页</div>
+  <div class="tabs">
+    <button class="tab on" data-f="all">全部</button>
+    <button class="tab" data-f="math">数学二</button>
+    <button class="tab" data-f="ee">811 电路</button>
+    <button class="tab" data-f="hack">邪修打法</button>
+  </div>
+  <input class="search" id="q" placeholder="搜公式：泰勒 / 戴维南 / 三要素 / 正定…">
+</header>
+<main id="main">
+
+<!-- ================= 数学二 ================= -->
+<div class="sec" data-s="math">
+  <h2>1 极限与连续 <span>等价无穷小是命根</span></h2>
+  <div class="row"><div class="k">等价无穷小</div><div class="v">$\sin x\sim x,\ \tan x\sim x,\ \arcsin x\sim x,\ \arctan x\sim x$<br>$\ln(1+x)\sim x,\ \mathrm{e}^{x}-1\sim x,\ 1-\cos x\sim \dfrac{x^{2}}{2}$<br>$(1+x)^{\alpha}-1\sim \alpha x,\ a^{x}-1\sim x\ln a$</div></div>
+  <div class="row"><div class="k">重要极限</div><div class="v">$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to0}(1+x)^{1/x}=\mathrm{e},\quad \lim_{x\to\infty}\left(1+\frac1x\right)^{x}=\mathrm{e}$</div></div>
+  <div class="row"><div class="k">$1^{\infty}$ 型</div><div class="v">$\lim u^{v}=\exp\!\left[\lim v(u-1)\right]$（$u\to1,\ v\to\infty$）</div></div>
+  <div class="row"><div class="k">泰勒（麦克劳林）</div><div class="v">$\mathrm{e}^{x}=1+x+\dfrac{x^{2}}{2!}+\cdots$　$\sin x=x-\dfrac{x^{3}}{3!}+\cdots$　$\cos x=1-\dfrac{x^{2}}{2!}+\cdots$<br>$\ln(1+x)=x-\dfrac{x^{2}}{2}+\dfrac{x^{3}}{3}-\cdots$　$(1+x)^{\alpha}=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^{2}+\cdots$<br>$\arctan x=x-\dfrac{x^{3}}{3}+\cdots$　$\dfrac{1}{1-x}=1+x+x^{2}+\cdots$</div></div>
+  <div class="row"><div class="k">连续与间断</div><div class="v">连续：$\lim_{x\to x_0}f=f(x_0)$；间断分为可去、跳跃、无穷、振荡</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>2 导数与微分 <span>背表 + 三个法则</span></h2>
+  <div class="row"><div class="k">基本导数</div><div class="v">$(x^{\alpha})'=\alpha x^{\alpha-1}$　$(\mathrm{e}^{x})'=\mathrm{e}^{x}$　$(a^{x})'=a^{x}\ln a$　$(\ln x)'=\dfrac1x$<br>$(\sin x)'=\cos x$　$(\cos x)'=-\sin x$　$(\tan x)'=\sec^{2}x$<br>$(\arcsin x)'=\dfrac{1}{\sqrt{1-x^{2}}}$　$(\arctan x)'=\dfrac{1}{1+x^{2}}$</div></div>
+  <div class="row"><div class="k">四则与复合</div><div class="v">$(uv)'=u'v+uv'$，$\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^{2}}$，$[f(g(x))]'=f'(g)g'$</div></div>
+  <div class="row"><div class="k">隐函数 / 参数方程</div><div class="v">$F(x,y)=0$：$y'=-\dfrac{F_x}{F_y}$；参数方程：$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y'(t)}{x'(t)}$，$\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}}=\dfrac{\left[y'/x'\right]'}{x'}$</div></div>
+  <div class="row"><div class="k">高阶导数</div><div class="v">莱布尼茨：$(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(n-k)}v^{(k)}$</div></div>
+  <div class="row"><div class="k">切线 / 法线</div><div class="v">$y-y_0=f'(x_0)(x-x_0)$　法线斜率 $-\dfrac{1}{f'(x_0)}$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>3 中值定理与导数应用 <span>构造辅助函数是关键</span></h2>
+  <div class="row"><div class="k">三大定理</div><div class="v">罗尔：$f(a)=f(b)\Rightarrow\exists\xi,f'(\xi)=0$<br>拉格朗日：$f(b)-f(a)=f'(\xi)(b-a)$<br>柯西：$\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$</div></div>
+  <div class="row"><div class="k">单调与极值</div><div class="v">$f'>0$ 增，$f'<0$ 减；极值看 $f'$ 变号（第一充分）或 $f''$ 符号（第二充分）</div></div>
+  <div class="row"><div class="k">凹凸与拐点</div><div class="v">$f''>0$ 凹（上凹），$f''<0$ 凸；拐点处 $f''$ 变号</div></div>
+  <div class="row"><div class="k">曲率</div><div class="v">$K=\dfrac{|y''|}{\left(1+y'^{2}\right)^{3/2}}$，曲率半径 $R=\dfrac1K$</div></div>
+  <div class="row"><div class="k">渐近线</div><div class="v">铅直：$\lim_{x\to a}f=\infty$；水平：$\lim_{x\to\infty}f=b$；斜：$k=\lim\dfrac{f}{x},\ b=\lim(f-kx)$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>4 不定积分 <span>基本表必须默写</span></h2>
+  <div class="row"><div class="k">基本积分表</div><div class="v">$\displaystyle\int x^{\alpha}\mathrm{d}x=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne-1)$，$\int\frac{\mathrm{d}x}{x}=\ln|x|+C$<br>$\int\mathrm{e}^{x}\mathrm{d}x=\mathrm{e}^{x}+C$，$\int a^{x}\mathrm{d}x=\frac{a^{x}}{\ln a}+C$<br>$\int\sin x\,\mathrm{d}x=-\cos x+C$，$\int\cos x\,\mathrm{d}x=\sin x+C$<br>$\int\sec^{2}x\,\mathrm{d}x=\tan x+C$，$\int\csc^{2}x\,\mathrm{d}x=-\cot x+C$<br>$\int\frac{\mathrm{d}x}{1+x^{2}}=\arctan x+C$，$\int\frac{\mathrm{d}x}{\sqrt{1-x^{2}}}=\arcsin x+C$<br>$\int\frac{\mathrm{d}x}{a^{2}+x^{2}}=\frac1a\arctan\frac xa+C$，$\int\frac{\mathrm{d}x}{\sqrt{a^{2}-x^{2}}}=\arcsin\frac xa+C$<br>$\int\tan x\,\mathrm{d}x=-\ln|\cos x|+C$，$\int\sec x\,\mathrm{d}x=\ln|\sec x+\tan x|+C$</div></div>
+  <div class="row"><div class="k">两大方法</div><div class="v">凑微分：$\int f(\varphi)\varphi'\mathrm{d}x=\int f\,\mathrm{d}F$；分部：$\int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u$（选 $u$ 顺序：反、对、幂、指、三）</div></div>
+  <div class="row"><div class="k">三角代换</div><div class="v">$\sqrt{a^{2}-x^{2}}\to x=a\sin t$；$\sqrt{a^{2}+x^{2}}\to x=a\tan t$；$\sqrt{x^{2}-a^{2}}\to x=a\sec t$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>5 定积分及其应用 <span>公式最多，按题型背</span></h2>
+  <div class="row"><div class="k">核心</div><div class="v">$\displaystyle\int_a^b f=F(b)-F(a)$；$\dfrac{\mathrm{d}}{\mathrm{d}x}\int_a^{u(x)}f=f(u)u'$</div></div>
+  <div class="row"><div class="k">对称性</div><div class="v">奇函数在 $[-a,a]$ 上积分为 0；偶函数 $=2\int_0^a$；$\int_0^{\pi}xf(\sin x)\mathrm{d}x=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\mathrm{d}x$</div></div>
+  <div class="row"><div class="k">面积 / 体积</div><div class="v">面积 $\int_a^b|f-g|\mathrm{d}x$；绕 $x$ 轴 $V=\pi\int_a^b y^{2}\mathrm{d}x$；柱壳 $V=2\pi\int_a^b x|y|\mathrm{d}x$<br>侧面积 $S=2\pi\int_a^b y\sqrt{1+y'^{2}}\mathrm{d}x$</div></div>
+  <div class="row"><div class="k">弧长</div><div class="v">直角：$\int\sqrt{1+y'^{2}}\mathrm{d}x$；参数：$\int\sqrt{x'^{2}+y'^{2}}\mathrm{d}t$；极坐标：$\int\sqrt{r^{2}+r'^{2}}\mathrm{d}\theta$</div></div>
+  <div class="row"><div class="k">反常积分</div><div class="v">$\int_1^{\infty}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p>1$；$\int_0^{1}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p<1$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>6 常微分方程 <span>先判型再套公式</span></h2>
+  <div class="row"><div class="k">可分离</div><div class="v">$\dfrac{\mathrm{d}y}{g(y)}=f(x)\mathrm{d}x$，两边积分</div></div>
+  <div class="row"><div class="k">一阶线性</div><div class="v">$y'+P(x)y=Q(x)$：$y=\mathrm{e}^{-\int P\mathrm{d}x}\left(\displaystyle\int Q\mathrm{e}^{\int P\mathrm{d}x}\mathrm{d}x+C\right)$</div></div>
+  <div class="row"><div class="k">齐次方程</div><div class="v">$y'=f\left(\dfrac yx\right)$：令 $u=\dfrac yx$，$y'=u+xu'$</div></div>
+  <div class="row"><div class="k">二阶常系数齐次</div><div class="v">$r^{2}+pr+q=0$：$r_1\ne r_2\Rightarrow y=C_1\mathrm{e}^{r_1x}+C_2\mathrm{e}^{r_2x}$；$r_1=r_2\Rightarrow y=(C_1+C_2x)\mathrm{e}^{rx}$；$r=\alpha\pm\beta\mathrm{i}\Rightarrow y=\mathrm{e}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$</div></div>
+  <div class="row"><div class="k">非齐次特解设法</div><div class="v">$f=P_m(x)\mathrm{e}^{\lambda x}$：设 $y^{*}=x^{k}Q_m(x)\mathrm{e}^{\lambda x}$，$k$ 为 $\lambda$ 作为特征根的重数<br>$f=\mathrm{e}^{\alpha x}\left[A\cos\beta x+B\sin\beta x\right]$：设 $y^{*}=x^{k}\mathrm{e}^{\alpha x}\left[C\cos\beta x+D\sin\beta x\right]$，$k$ 为 $\alpha\pm\beta\mathrm{i}$ 的重数</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>7 多元函数微分学 <span>数二只考偏导与极值</span></h2>
+  <div class="row"><div class="k">全微分</div><div class="v">$\mathrm{d}z=z_x\mathrm{d}x+z_y\mathrm{d}y$</div></div>
+  <div class="row"><div class="k">链式法则</div><div class="v">$z=f(u,v),\ u=u(x,y),\ v=v(x,y)$：$z_x=f_u u_x+f_v v_x$</div></div>
+  <div class="row"><div class="k">隐函数</div><div class="v">$F(x,y,z)=0$：$z_x=-\dfrac{F_x}{F_z}$，$z_y=-\dfrac{F_y}{F_z}$</div></div>
+  <div class="row"><div class="k">无条件极值</div><div class="v">驻点 + $A=f_{xx},B=f_{xy},C=f_{yy}$：$AC-B^{2}>0$ 有极值（$A>0$ 极小），$<0$ 无极值</div></div>
+  <div class="row"><div class="k">条件极值</div><div class="v">拉格朗日：$L=f+\lambda\varphi$，解 $L_x=L_y=L_\lambda=0$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>8 二重积分 <span>画图、换序、对称</span></h2>
+  <div class="row"><div class="k">直角坐标</div><div class="v">$X$ 型：$\int_a^b\mathrm{d}x\int_{y_1(x)}^{y_2(x)}f\,\mathrm{d}y$；$Y$ 型：$\int_c^d\mathrm{d}y\int_{x_1(y)}^{x_2(y)}f\,\mathrm{d}x$</div></div>
+  <div class="row"><div class="k">极坐标</div><div class="v">$x=r\cos\theta,\ y=r\sin\theta$，$\mathrm{d}x\mathrm{d}y=r\,\mathrm{d}r\mathrm{d}\theta$</div></div>
+  <div class="row"><div class="k">对称性</div><div class="v">$D$ 关于 $y$ 轴对称且 $f$ 为 $x$ 的奇函数 $\Rightarrow$ 积分为 0；偶函数则 $=2\iint_{D_1}$</div></div>
+</div>
+
+<div class="sec" data-s="math">
+  <h2>9 线性代数 <span>数二线代 22%</span></h2>
+  <div class="row"><div class="k">行列式</div><div class="v">$|AB|=|A||B|$，$|kA|=k^{n}|A|$，$|A^{\mathrm T}|=|A|$，$|A^{-1}|=\dfrac{1}{|A|}$，$|A^{*}|=|A|^{n-1}$</div></div>
+  <div class="row"><div class="k">逆与伴随</div><div class="v">$A^{-1}=\dfrac{1}{|A|}A^{*}$，$AA^{*}=A^{*}A=|A|E$</div></div>
+  <div class="row"><div class="k">秩</div><div class="v">$r(AB)\le\min\{r(A),r(B)\}$；$r(A+B)\le r(A)+r(B)$；$r(A^{\mathrm T}A)=r(A)$；$r(A^{*})=n\ (r=n),\ 1\ (r=n-1),\ 0\ (r<n-1)$</div></div>
+  <div class="row"><div class="k">方程组</div><div class="v">$r(A)=r(\bar A)=n$ 唯一解；$=r<n$ 无穷多解；$r(A)\ne r(\bar A)$ 无解。基础解系个数 $n-r(A)$</div></div>
+  <div class="row"><div class="k">特征值</div><div class="v">$\sum\lambda_i=\mathrm{tr}A$，$\prod\lambda_i=|A|$；$A$ 可对角化 $\iff$ 有 $n$ 个线性无关特征向量</div></div>
+  <div class="row"><div class="k">二次型</div><div class="v">正定 $\iff$ 顺序主子式全 $>0$ $\iff$ 特征值全 $>0$；交叉项系数减半写入矩阵</div></div>
+</div>
+
+<!-- ================= 811 电路 ================= -->
+<div class="sec" data-s="ee">
+  <h2>1 电路模型与定律 <span>符号错，全盘错</span></h2>
+  <div class="row"><div class="k">欧姆定律 / 功率</div><div class="v">$u=Ri$；$p=ui=i^{2}R=\dfrac{u^{2}}{R}$；关联参考方向下 $p>0$ 为吸收</div></div>
+  <div class="row"><div class="k">KCL / KVL</div><div class="v">$\sum i=0$（节点）；$\sum u=0$（回路）</div></div>
+  <div class="row"><div class="k">分压 / 分流</div><div class="v">串联：$u_k=\dfrac{R_k}{\sum R}u$；并联：$i_k=\dfrac{G_k}{\sum G}i$</div></div>
+  <div class="row"><div class="k">受控源</div><div class="v">VCVS / VCCS / CCVS / CCCS 四类，列方程时作独立变量</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>2 等效变换 <span>先看串并，再想 Y-Δ</span></h2>
+  <div class="row"><div class="k">串并联</div><div class="v">$R_{\text{串}}=\sum R$；$\dfrac{1}{R_{\text{并}}}=\sum\dfrac{1}{R}$；两电阻并联 $\dfrac{R_1R_2}{R_1+R_2}$</div></div>
+  <div class="row"><div class="k">Y-Δ</div><div class="v">$R_{\Delta}=3R_{Y}$（对称）；$R_{ab}=\dfrac{R_aR_b+R_bR_c+R_cR_a}{R_c}$</div></div>
+  <div class="row"><div class="k">电源等效</div><div class="v">电压源 $u_s$ 串 $R$ $\leftrightarrow$ 电流源 $i_s=u_s/R$ 并 $R$</div></div>
+  <div class="row"><div class="k">含受控源</div><div class="v">求等效电阻用外加电源法：$R_{\text{eq}}=\dfrac{u}{i}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>3 一般分析法 <span>方程数最少原则</span></h2>
+  <div class="row"><div class="k">支路电流法</div><div class="v">$b$ 个方程：$n-1$ 个 KCL + $b-n+1$ 个 KVL</div></div>
+  <div class="row"><div class="k">节点电压法</div><div class="v">$\mathbf{G}\mathbf{U}=\mathbf{I}_s$；自导纳=连本节点电导之和（正），互导纳=负的公共电导；电压源串电阻写成 $\dfrac{u_s}{R}$</div></div>
+  <div class="row"><div class="k">网孔电流法</div><div class="v">$\mathbf{R}\mathbf{I}=\mathbf{U}_s$；自阻正、互阻负；独立回路数 $b-n+1$</div></div>
+  <div class="row"><div class="k">特殊情形</div><div class="v">无伴电压源→设超节点；无伴电流源→选其为网孔电流</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>4 电路定理 <span>戴维南是万能钥匙</span></h2>
+  <div class="row"><div class="k">叠加定理</div><div class="v">线性电路可分解；<b>功率不能叠加</b></div></div>
+  <div class="row"><div class="k">戴维南 / 诺顿</div><div class="v">$u_{oc}$（开路电压）+ $R_{eq}$（独立源置零）；$i_{sc}=\dfrac{u_{oc}}{R_{eq}}$</div></div>
+  <div class="row"><div class="k">最大功率</div><div class="v">$P_{\max}=\dfrac{u_{oc}^{2}}{4R_{eq}}$（负载 $R_L=R_{eq}$）</div></div>
+  <div class="row"><div class="k">自检</div><div class="v">功率守恒：$\sum P_{\text{发出}}=\sum P_{\text{吸收}}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>5 正弦稳态 <span>相量 + 功率 + 谐振</span></h2>
+  <div class="row"><div class="k">相量</div><div class="v">$u=U_m\cos(\omega t+\varphi)\leftrightarrow\dot U=\dfrac{U_m}{\sqrt2}\angle\varphi$；$X_L=\omega L$，$X_C=\dfrac{1}{\omega C}$</div></div>
+  <div class="row"><div class="k">阻抗 / 导纳</div><div class="v">$Z=R+\mathrm{j}X$，$|Z|=\sqrt{R^{2}+X^{2}}$，$\varphi=\arctan\dfrac{X}{R}$；$Y=\dfrac1Z$</div></div>
+  <div class="row"><div class="k">功率</div><div class="v">$P=UI\cos\varphi$，$Q=UI\sin\varphi$，$S=UI=\sqrt{P^{2}+Q^{2}}$；$\cos\varphi=\dfrac{P}{S}$</div></div>
+  <div class="row"><div class="k">谐振</div><div class="v">$\omega_0=\dfrac{1}{\sqrt{LC}}$，$f_0=\dfrac{1}{2\pi\sqrt{LC}}$，$Q=\dfrac{\omega_0L}{R}=\dfrac{1}{\omega_0CR}$，带宽 $\Delta\omega=\dfrac{\omega_0}{Q}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>6 耦合电感与变压器 <span>先标同名端</span></h2>
+  <div class="row"><div class="k">互感</div><div class="v">$u_2=M\dfrac{\mathrm{d}i_1}{\mathrm{d}t}$；$k=\dfrac{M}{\sqrt{L_1L_2}}\le1$</div></div>
+  <div class="row"><div class="k">去耦（串联）</div><div class="v">顺串 $L=L_1+L_2+2M$；反串 $L=L_1+L_2-2M$</div></div>
+  <div class="row"><div class="k">理想变压器</div><div class="v">$\dfrac{u_1}{u_2}=n$，$\dfrac{i_1}{i_2}=-\dfrac1n$，$Z_{in}=n^{2}Z_L$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>7 三相电路 <span>先化单相</span></h2>
+  <div class="row"><div class="k">线相关系</div><div class="v">Y：$U_L=\sqrt3U_P$（线电压超前 $30^\circ$），$I_L=I_P$；Δ：$U_L=U_P$，$I_L=\sqrt3I_P$</div></div>
+  <div class="row"><div class="k">功率</div><div class="v">$P=\sqrt3U_LI_L\cos\varphi$，$Q=\sqrt3U_LI_L\sin\varphi$，$S=\sqrt3U_LI_L$</div></div>
+  <div class="row"><div class="k">中线</div><div class="v">对称时中线电流为 0；不对称必须接中线</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>8 非正弦周期电流 <span>只背有效值与功率</span></h2>
+  <div class="row"><div class="k">有效值</div><div class="v">$U=\sqrt{U_0^{2}+\sum U_k^{2}}$</div></div>
+  <div class="row"><div class="k">平均功率</div><div class="v">$P=U_0I_0+\sum U_kI_k\cos\varphi_k$（不同频率不产生平均功率）</div></div>
+  <div class="row"><div class="k">各次谐波</div><div class="v">$X_L(k)=k\omega L$，$X_C(k)=\dfrac{1}{k\omega C}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>9 一阶动态电路 <span>三要素，不解微分方程</span></h2>
+  <div class="row"><div class="k">换路定则</div><div class="v">$u_C(0^{+})=u_C(0^{-})$，$i_L(0^{+})=i_L(0^{-})$</div></div>
+  <div class="row"><div class="k">三要素</div><div class="v">$f(t)=f(\infty)+\left[f(0^{+})-f(\infty)\right]\mathrm{e}^{-t/\tau}$</div></div>
+  <div class="row"><div class="k">时间常数</div><div class="v">$\tau=RC$（RC 电路）或 $\tau=\dfrac{L}{R_{eq}}$（RL 电路），$R_{eq}$ 为从储能元件两端看进去的等效电阻</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>10 复频域分析 <span>拉氏变换对 + 运算电路</span></h2>
+  <div class="row"><div class="k">变换对</div><div class="v">$\delta(t)\to1$，$1\to\dfrac1s$，$t\to\dfrac{1}{s^{2}}$，$\mathrm{e}^{-at}\to\dfrac{1}{s+a}$<br>$\sin\omega t\to\dfrac{\omega}{s^{2}+\omega^{2}}$，$\cos\omega t\to\dfrac{s}{s^{2}+\omega^{2}}$</div></div>
+  <div class="row"><div class="k">性质</div><div class="v">微分：$f'\to sF(s)-f(0^{-})$；积分：$\int f\to\dfrac{F(s)}{s}$；延时：$f(t-a)\to\mathrm{e}^{-as}F(s)$</div></div>
+  <div class="row"><div class="k">初值 / 终值</div><div class="v">$f(0^{+})=\lim_{s\to\infty}sF(s)$，$f(\infty)=\lim_{s\to0}sF(s)$</div></div>
+  <div class="row"><div class="k">运算电路</div><div class="v">$R\to R$；$L\to sL$ 串初值电源 $Li_L(0^{-})$；$C\to\dfrac{1}{sC}$ 并初值电源 $\dfrac{u_C(0^{-})}{s}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>11 方程的矩阵形式 <span>只考基本概念</span></h2>
+  <div class="row"><div class="k">图论</div><div class="v">$b$ 支路、$n$ 节点：树支 $n-1$，连支 $b-n+1$，独立回路数 $=b-n+1$</div></div>
+  <div class="row"><div class="k">矩阵方程</div><div class="v">$A\mathbf{I}=0$（KCL），$\mathbf{U}=A^{\mathrm T}\mathbf{U}_n$（KVL），$r(A)=n-1$</div></div>
+  <div class="row"><div class="k">节点导纳矩阵</div><div class="v">$\mathbf{Y}_n=A\mathbf{Y}A^{\mathrm T}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>12 二端口网络 <span>按定义列式</span></h2>
+  <div class="row"><div class="k">Z 参数</div><div class="v">$U_1=Z_{11}I_1+Z_{12}I_2$，$U_2=Z_{21}I_1+Z_{22}I_2$（另一端开路）</div></div>
+  <div class="row"><div class="k">Y 参数</div><div class="v">$I_1=Y_{11}U_1+Y_{12}U_2$，$I_2=Y_{21}U_1+Y_{22}U_2$（另一端短路）</div></div>
+  <div class="row"><div class="k">T 参数</div><div class="v">$\begin{pmatrix}U_1\\I_1\end{pmatrix}=\mathbf{T}\begin{pmatrix}U_2\\-I_2\end{pmatrix}$，级联 $\mathbf{T}=\mathbf{T}_1\mathbf{T}_2$</div></div>
+  <div class="row"><div class="k">互易 / 对称</div><div class="v">互易：$Z_{12}=Z_{21}$，$Y_{12}=Y_{21}$，$AD-BC=1$；对称：再 $Z_{11}=Z_{22}$</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>13 非线性电路 <span>图解法 + 小信号</span></h2>
+  <div class="row"><div class="k">电阻定义</div><div class="v">静态 $R_s=\dfrac{U}{I}$；动态 $R_d=\dfrac{\mathrm{d}U}{\mathrm{d}I}$</div></div>
+  <div class="row"><div class="k">图解法</div><div class="v">负载线 $U=U_s-IR$ 与特性曲线交点即工作点</div></div>
+  <div class="row"><div class="k">小信号</div><div class="v">在工作点处线性化，用小信号等效电路求增量</div></div>
+</div>
+
+<div class="sec" data-s="ee">
+  <h2>14 题型专项 <span>考场流程</span></h2>
+  <div class="row"><div class="k">五步法</div><div class="v">读图 → 标参考方向 → 选方法（方程数最少）→ 列方程求解 → 功率守恒校验</div></div>
+  <div class="row"><div class="k">常见失分</div><div class="v">参考方向写反、单位漏写、同名端标错、受控源当独立源、节点法符号错</div></div>
+</div>
+
+<!-- ================= 邪修 ================= -->
+<div class="sec hack" data-s="hack">
+  <h2>电路邪修 12 条 <span>高收益非常规打法</span></h2>
+  <div class="row"><b>1. 只刷目标院校近 5 年真题 + 本校期末题</b><div class="why">811 各校差异极大，通用题库只能保底；真题决定你的复习权重。</div></div>
+  <div class="row"><b>2. 每题先写三步模板再动笔</b><div class="why">节点法：定参考点→写导纳矩阵→解方程。模板背到肌肉记忆，考场省 5 分钟/题。</div></div>
+  <div class="row"><b>3. 狠心放弃冷门章节</b><div class="why">非正弦只背有效值与功率公式；状态方程、磁路、分布参数直接跳过。</div></div>
+  <div class="row"><b>4. 一律限时做</b><div class="why">平时不计时，考场必超时。简单题 4 分钟、复杂题 10 分钟。</div></div>
+  <div class="row"><b>5. 大题不空，写 KCL/KVL 也拿步骤分</b><div class="why">阅卷按步骤给分，写对参考方向和方程就有分。</div></div>
+  <div class="row"><b>6. 动笔先标三样：参考方向、单位、同名端</b><div class="why">这是丢分重灾区，标了能救命。</div></div>
+  <div class="row"><b>7. 每道题用功率守恒自检</b><div class="why">$\sum P_{\text{发}}=\sum P_{\text{吸}}$，30 秒验证整题对错。</div></div>
+  <div class="row"><b>8. 一阶动态不解微分方程</b><div class="why">三要素法定天下：$f(0^+)$、$f(\infty)$、$\tau$，代公式完事。</div></div>
+  <div class="row"><b>9. 戴维南两步走</b><div class="why">先求开路电压，再把独立源置零求等效电阻；含受控源用外加电源法。</div></div>
+  <div class="row"><b>10. 三相先化单相</b><div class="why">对称三相取一相算，最后乘 3；不要三相等式硬算。</div></div>
+  <div class="row"><b>11. 错题只记一句错因</b><div class="why">不抄题、不做漂亮笔记；错因写"符号写反"比抄一遍题有用十倍。</div></div>
+  <div class="row"><b>12. 考场先扫全场</b><div class="why">会做的先做拿稳分，最后 20 分钟再啃难题。</div></div>
+</div>
+
+<div class="sec hack" data-s="hack">
+  <h2>数学邪修 8 条 <span>选填 80 分是命根</span></h2>
+  <div class="row"><b>1. 选填 80 分决定生死</b><div class="why">40 分钟内解决，正确率 70% 以上才有 100 分。</div></div>
+  <div class="row"><b>2. 选填不会就代特殊值 / 画图 / 排除</b><div class="why">$x=0,1,-1$、$n=2$ 这类特殊值能秒掉一半抽象题。</div></div>
+  <div class="row"><b>3. 证明题只写第一问</b><div class="why">第二问性价比极低，时间留给计算题。</div></div>
+  <div class="row"><b>4. 大题按"公式→代入→结果"三步写</b><div class="why">算错也有步骤分，空着是 0 分。</div></div>
+  <div class="row"><b>5. 背模板再理解</b><div class="why">30 天不够"从原理推"，先背套路再回头理解。</div></div>
+  <div class="row"><b>6. 只刷近 10 年真题的高频题型</b><div class="why">冷门章节不碰，真题重复率高。</div></div>
+  <div class="row"><b>7. 错题只记一句错因</b><div class="why">同电路：不抄题，记"等价无穷小用错"。</div></div>
+  <div class="row"><b>8. 考前 3 天只背公式表 + 错题</b><div class="why">不做新题，保持手感即可。</div></div>
+</div>
+
+<p class="note" style="text-align:center;margin-top:16px">公式按考研大纲整理；标「必背」的是高频，其余理解即可。</p>
+</main>
+<button class="up" id="up" title="回到顶部">↑</button>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var filter='all', kw='';
+  function apply(){
+    var secs=document.querySelectorAll('.sec');
+    var shown=0;
+    [].forEach.call(secs,function(sec){
+      var okS=(filter==='all')||sec.getAttribute('data-s')===filter;
+      var okK=true;
+      if(kw){ okK=sec.textContent.toLowerCase().indexOf(kw)>=0; }
+      var show=okS&&okK;
+      sec.classList.toggle('hidden',!show);
+      if(show)shown++;
+    });
+    $('sub').textContent = (shown?('共 '+shown+' 个板块'):'没有匹配内容')+' · 数学二 + 811 电路';
+  }
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){
+    t.onclick=function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on'); filter=t.getAttribute('data-f'); apply();
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+  });
+  $('q').addEventListener('input',function(){ kw=this.value.trim().toLowerCase(); apply(); });
+  $('up').onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+  apply();
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+})();
+</script></body></html>
