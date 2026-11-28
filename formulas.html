@@ -9,6 +9,7 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{font
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--warn:#b45309;--bad:#b91c1c}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC",sans-serif;padding-bottom:30px}
 .hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:12px 14px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(31,78,121,.2)}
 .hdr h1{font-size:17px;margin:0 0 2px;font-weight:600}
@@ -18,15 +19,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,
 .tab.on{background:#fff;color:var(--acc);font-weight:600}
 .search{margin-top:10px;width:100%;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px}
 main{max-width:800px;margin:auto;padding:10px 12px 16px}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;overflow:hidden}
 .sec h2{font-size:14.5px;margin:0 0 8px;color:var(--acc);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sec h2 span{font-size:11.5px;color:var(--muted);font-weight:400}
-.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start;min-width:0}
+.row{display:block;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
 .row:last-child{border-bottom:0}
-.k{flex:0 0 34%;min-width:0;font-size:13.5px;color:var(--muted)}
-.v{flex:1 1 0%;min-width:0;font-size:14px;overflow-x:auto;overflow-y:hidden;overflow-wrap:anywhere}
+.k{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:4px;letter-spacing:.02em}
+.v{font-size:13.5px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;max-width:100%;overflow-x:auto;overflow-y:hidden;overflow-wrap:anywhere}
 .v mjx-container{display:block;max-width:100%!important;overflow-x:auto;overflow-y:hidden}
-@media(max-width:540px){.row{display:block}.k{flex:none;margin-bottom:2px}}
+.v>br{line-height:2}
 .hack .row{display:block}
 .hack b{display:block;margin-bottom:2px}
 .hack .why{font-size:13px;color:var(--muted)}
@@ -34,6 +35,9 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
 .tag.must{background:#fdecec;color:var(--bad)}
 .note{font-size:12.5px;color:var(--muted);margin-top:8px}
 .hidden{display:none}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+.toc::-webkit-scrollbar{height:0}
+.toc a{flex:0 0 auto;font-size:12px;color:var(--acc);background:var(--acc2);border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
 .up{position:fixed;right:14px;bottom:18px;background:var(--acc);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(31,78,121,.3)}
 </style></head><body>
 <header class="hdr">
@@ -47,6 +51,7 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
   </div>
   <input class="search" id="q" placeholder="搜公式：泰勒 / 戴维南 / 三要素 / 正定…">
 </header>
+<div class="toc" id="toc"></div>
 <main id="main">
 
 <!-- ================= 数学二 ================= -->
@@ -54,7 +59,7 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
   <h2>1 极限与连续 <span>等价无穷小是命根</span></h2>
   <div class="row"><div class="k">等价无穷小</div><div class="v">$\sin x\sim x,\ \tan x\sim x,\ \arcsin x\sim x,\ \arctan x\sim x$<br>$\ln(1+x)\sim x,\ \mathrm{e}^{x}-1\sim x,\ 1-\cos x\sim \dfrac{x^{2}}{2}$<br>$(1+x)^{\alpha}-1\sim \alpha x,\ a^{x}-1\sim x\ln a$</div></div>
   <div class="row"><div class="k">重要极限</div><div class="v">$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to0}(1+x)^{1/x}=\mathrm{e},\quad \lim_{x\to\infty}\left(1+\frac1x\right)^{x}=\mathrm{e}$</div></div>
-  <div class="row"><div class="k">$1^{\infty}$ 型</div><div class="v">$\lim u^{v}=\exp\!\left[\lim v(u-1)\right]$（$u\to1,\ v\to\infty$）</div></div>
+  <div class="row"><div class="k">$1^{\infty}$ 型</div><div class="v">$\lim u^{v}=\exp\left[\lim v(u-1)\right]$<br>其中 $u\to1,\ v\to\infty$</div></div>
   <div class="row"><div class="k">泰勒（麦克劳林）</div><div class="v">$\mathrm{e}^{x}=1+x+\dfrac{x^{2}}{2!}+\cdots$　$\sin x=x-\dfrac{x^{3}}{3!}+\cdots$　$\cos x=1-\dfrac{x^{2}}{2!}+\cdots$<br>$\ln(1+x)=x-\dfrac{x^{2}}{2}+\dfrac{x^{3}}{3}-\cdots$　$(1+x)^{\alpha}=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^{2}+\cdots$<br>$\arctan x=x-\dfrac{x^{3}}{3}+\cdots$　$\dfrac{1}{1-x}=1+x+x^{2}+\cdots$</div></div>
   <div class="row"><div class="k">连续与间断</div><div class="v">连续：$\lim_{x\to x_0}f=f(x_0)$；间断分为可去、跳跃、无穷、振荡</div></div>
 </div>
@@ -71,8 +76,8 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
 <div class="sec" data-s="math">
   <h2>3 中值定理与导数应用 <span>构造辅助函数是关键</span></h2>
   <div class="row"><div class="k">三大定理</div><div class="v">罗尔：$f(a)=f(b)\Rightarrow\exists\xi,f'(\xi)=0$<br>拉格朗日：$f(b)-f(a)=f'(\xi)(b-a)$<br>柯西：$\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(\xi)}{g'(\xi)}$</div></div>
-  <div class="row"><div class="k">单调与极值</div><div class="v">$f'>0$ 增，$f'<0$ 减；极值看 $f'$ 变号（第一充分）或 $f''$ 符号（第二充分）</div></div>
-  <div class="row"><div class="k">凹凸与拐点</div><div class="v">$f''>0$ 凹（上凹），$f''<0$ 凸；拐点处 $f''$ 变号</div></div>
+  <div class="row"><div class="k">单调与极值</div><div class="v">$f'>0$ 增，$f'&lt;0$ 减；极值看 $f'$ 变号（第一充分）或 $f''$ 符号（第二充分）</div></div>
+  <div class="row"><div class="k">凹凸与拐点</div><div class="v">$f''>0$ 凹（上凹），$f''&lt;0$ 凸；拐点处 $f''$ 变号</div></div>
   <div class="row"><div class="k">曲率</div><div class="v">$K=\dfrac{|y''|}{\left(1+y'^{2}\right)^{3/2}}$，曲率半径 $R=\dfrac1K$</div></div>
   <div class="row"><div class="k">渐近线</div><div class="v">铅直：$\lim_{x\to a}f=\infty$；水平：$\lim_{x\to\infty}f=b$；斜：$k=\lim\dfrac{f}{x},\ b=\lim(f-kx)$</div></div>
 </div>
@@ -90,7 +95,7 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
   <div class="row"><div class="k">对称性</div><div class="v">奇函数在 $[-a,a]$ 上积分为 0；偶函数 $=2\int_0^a$；$\int_0^{\pi}xf(\sin x)\mathrm{d}x=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\mathrm{d}x$</div></div>
   <div class="row"><div class="k">面积 / 体积</div><div class="v">面积 $\int_a^b|f-g|\mathrm{d}x$；绕 $x$ 轴 $V=\pi\int_a^b y^{2}\mathrm{d}x$；柱壳 $V=2\pi\int_a^b x|y|\mathrm{d}x$<br>侧面积 $S=2\pi\int_a^b y\sqrt{1+y'^{2}}\mathrm{d}x$</div></div>
   <div class="row"><div class="k">弧长</div><div class="v">直角：$\int\sqrt{1+y'^{2}}\mathrm{d}x$；参数：$\int\sqrt{x'^{2}+y'^{2}}\mathrm{d}t$；极坐标：$\int\sqrt{r^{2}+r'^{2}}\mathrm{d}\theta$</div></div>
-  <div class="row"><div class="k">反常积分</div><div class="v">$\int_1^{\infty}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p>1$；$\int_0^{1}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p<1$</div></div>
+  <div class="row"><div class="k">反常积分</div><div class="v">$\int_1^{\infty}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p>1$；$\int_0^{1}\dfrac{\mathrm{d}x}{x^{p}}$ 收敛 $\iff p&lt;1$</div></div>
 </div>
 
 <div class="sec" data-s="math">
@@ -107,7 +112,7 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
   <div class="row"><div class="k">全微分</div><div class="v">$\mathrm{d}z=z_x\mathrm{d}x+z_y\mathrm{d}y$</div></div>
   <div class="row"><div class="k">链式法则</div><div class="v">$z=f(u,v),\ u=u(x,y),\ v=v(x,y)$：$z_x=f_u u_x+f_v v_x$</div></div>
   <div class="row"><div class="k">隐函数</div><div class="v">$F(x,y,z)=0$：$z_x=-\dfrac{F_x}{F_z}$，$z_y=-\dfrac{F_y}{F_z}$</div></div>
-  <div class="row"><div class="k">无条件极值</div><div class="v">驻点 + $A=f_{xx},B=f_{xy},C=f_{yy}$：$AC-B^{2}>0$ 有极值（$A>0$ 极小），$<0$ 无极值</div></div>
+  <div class="row"><div class="k">无条件极值</div><div class="v">驻点 + $A=f_{xx},B=f_{xy},C=f_{yy}$：$AC-B^{2}>0$ 有极值（$A>0$ 极小），$&lt;0$ 无极值</div></div>
   <div class="row"><div class="k">条件极值</div><div class="v">拉格朗日：$L=f+\lambda\varphi$，解 $L_x=L_y=L_\lambda=0$</div></div>
 </div>
 
@@ -122,8 +127,8 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
   <h2>9 线性代数 <span>数二线代 22%</span></h2>
   <div class="row"><div class="k">行列式</div><div class="v">$|AB|=|A||B|$，$|kA|=k^{n}|A|$，$|A^{\mathrm T}|=|A|$，$|A^{-1}|=\dfrac{1}{|A|}$，$|A^{*}|=|A|^{n-1}$</div></div>
   <div class="row"><div class="k">逆与伴随</div><div class="v">$A^{-1}=\dfrac{1}{|A|}A^{*}$，$AA^{*}=A^{*}A=|A|E$</div></div>
-  <div class="row"><div class="k">秩</div><div class="v">$r(AB)\le\min\{r(A),r(B)\}$；$r(A+B)\le r(A)+r(B)$；$r(A^{\mathrm T}A)=r(A)$；$r(A^{*})=n\ (r=n),\ 1\ (r=n-1),\ 0\ (r<n-1)$</div></div>
-  <div class="row"><div class="k">方程组</div><div class="v">$r(A)=r(\bar A)=n$ 唯一解；$=r<n$ 无穷多解；$r(A)\ne r(\bar A)$ 无解。基础解系个数 $n-r(A)$</div></div>
+  <div class="row"><div class="k">秩</div><div class="v">$r(AB)\le\min\{r(A),r(B)\}$；$r(A+B)\le r(A)+r(B)$；$r(A^{\mathrm T}A)=r(A)$；$r(A^{*})=n\ (r=n),\ 1\ (r=n-1),\ 0\ (r&lt;n-1)$</div></div>
+  <div class="row"><div class="k">方程组</div><div class="v">$r(A)=r(\bar A)=n$ 唯一解；$=r&lt;n$ 无穷多解；$r(A)\ne r(\bar A)$ 无解。基础解系个数 $n-r(A)$</div></div>
   <div class="row"><div class="k">特征值</div><div class="v">$\sum\lambda_i=\mathrm{tr}A$，$\prod\lambda_i=|A|$；$A$ 可对角化 $\iff$ 有 $n$ 个线性无关特征向量</div></div>
   <div class="row"><div class="k">二次型</div><div class="v">正定 $\iff$ 顺序主子式全 $>0$ $\iff$ 特征值全 $>0$；交叉项系数减半写入矩阵</div></div>
 </div>
@@ -281,11 +286,23 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
       if(show)shown++;
     });
     $('sub').textContent = (shown?('共 '+shown+' 个板块'):'没有匹配内容')+' · 数学二 + 811 电路';
+    document.documentElement.scrollLeft=0; document.body.scrollLeft=0;
+    var toc=$('toc'); toc.innerHTML='';
+    [].forEach.call(secs,function(sec,i){
+      if(sec.classList.contains('hidden')) return;
+      if(!sec.id) sec.id='sec'+(i+1);
+      var t=(sec.querySelector('h2')||{}).textContent||'';
+      var a=document.createElement('a'); a.href='#'+sec.id;
+      a.textContent=t.replace(/\s+/g,' ').trim().slice(0,14);
+      a.onclick=function(ev){ ev.preventDefault(); sec.scrollIntoView({behavior:'smooth',block:'start'}); };
+      toc.appendChild(a);
+    });
   }
   [].forEach.call(document.querySelectorAll('.tab'),function(t){
     t.onclick=function(){
       document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
       t.classList.add('on'); filter=t.getAttribute('data-f'); apply();
+      document.documentElement.scrollLeft=0; document.body.scrollLeft=0;
       window.scrollTo({top:0,behavior:'smooth'});
     };
   });
