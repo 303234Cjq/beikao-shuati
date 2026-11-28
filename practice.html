@@ -77,6 +77,18 @@ a{color:var(--acc)}
   function daySeed(){ var d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
 
   function cleanOpt(o){return String(o).replace(/^\s*[A-DＡ-Ｄ]\s*[\.、．:：\)]\s*/,'');}
+  var STAT='practice_stats_v1';
+  function recAnswer(q, chosen, ok){
+    try{
+      var d=JSON.parse(localStorage.getItem(STAT)||'{}');
+      var it=d[q.id]||{id:q.id,wrong:0,right:0};
+      it.module=S.mod; it.point=q.point||''; it.chosen=chosen||''; it.answer=q.answer||'';
+      it.stem=q.stem; it.opts=q.opts||[]; it.sol=q.sol||[]; it.fig=q.fig||''; it.type=q.type||'';
+      it.ts=Date.now(); it.lastOk=ok;
+      if(ok===true) it.right=(it.right||0)+1; else if(ok===false) it.wrong=(it.wrong||0)+1;
+      d[q.id]=it; localStorage.setItem(STAT, JSON.stringify(d));
+    }catch(e){}
+  }
   function typesetAll(tries){
     tries=tries||0;
     if(window.MathJax && MathJax.typesetPromise){ try{MathJax.typesetPromise();}catch(e){} return; }
@@ -98,6 +110,7 @@ a{color:var(--acc)}
     renderQ();
   }
 
+  if(wantSet==='mistakes'){ startMistakes(); return; }
   if(wantSet==='method'){ loadMethods(); return; }
   fetch('practice/index.json?t='+Date.now()).then(function(r){return r.json();}).then(function(idx){
     window.__IDX=idx;
@@ -112,6 +125,21 @@ a{color:var(--acc)}
     $('main').innerHTML='<div class="card">题库加载失败：'+esc(e.message)+'</div>';
   });
 
+  function startMistakes(){
+    var d={}; try{ d=JSON.parse(localStorage.getItem(STAT)||'{}'); }catch(e){}
+    var qs=Object.keys(d).map(function(k){return d[k];}).filter(function(x){return x.lastOk===false;})
+      .map(function(x){ return {id:x.id,type:x.type||'选择题',stem:x.stem,opts:x.opts||[],answer:x.answer,sol:x.sol||[],point:x.point||'',fig:x.fig||'',hint:''}; });
+    if(!qs.length){
+      $('main').innerHTML='<div class="card"><b>还没有错题</b><div class="meta">去练几道题，做错的会自动进这里。</div><a class="btn" href="practice.html" style="margin-top:8px">去刷题</a></div>';
+      $('hTitle').textContent='错题重练'; $('hSub').textContent='暂无记录';
+      document.querySelector('.actbar').style.display='none'; return;
+    }
+    S.mod='错题重练'; S.subject='ee'; S.rows=qs; S.pool=qs.length; S.wantN=0;
+    document.querySelector('.actbar').style.display='grid';
+    pickBatch(qs, qs.length, 0);
+    $('hTitle').textContent='错题重练';
+    renderQ();
+  }
   var METHODS=[];
   function loadMethods(){
     fetch('practice/methods.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
@@ -163,6 +191,9 @@ a{color:var(--acc)}
   function renderPicker(idx,msg){
     var h='<div class="card"><b>选一个模块开始</b>'+(msg?'<div class="meta" style="color:#b91c1c">'+esc(msg)+'</div>':'')+'</div>';
     h+='<div class="card">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)">'+
+       '<span><b>错题重练</b> <span class="meta">只出错过的题</span></span>'+
+       '<a class="btn ghost" href="practice.html?set=mistakes" style="padding:6px 12px;font-size:13px">进入</a></div>';
     h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)">'+
        '<span><b>方法精讲</b> <span class="meta">KCL/KVL、节点法、戴维南、三要素 · 先教后练</span></span>'+
        '<a class="btn" href="practice.html?set=method" style="padding:6px 12px;font-size:13px">进入</a></div>';
@@ -223,6 +254,7 @@ a{color:var(--acc)}
             else if(x.getAttribute('data-l')===picked)x.classList.add('wrong');
           });
           if(!S.answered[S.idx]){S.answered[S.idx]=true; bumpToday();}
+          recAnswer(q, picked, picked===ans);
           updateSub();
           if(picked!==ans)showSol();
           else showHintOnly();
@@ -243,6 +275,7 @@ a{color:var(--acc)}
   }
   function showSol(){
     var q=S.list[S.idx], old=$('solPanel'); if(old)old.remove();
+    if(!(q.opts&&q.opts.length)) recAnswer(q, '', null);
     updateSub();
     var d=document.createElement('div'); d.className='panel'; d.id='solPanel';
     var ans=String(q.answer||'');

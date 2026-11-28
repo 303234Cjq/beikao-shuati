@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>错题分析</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--bad:#b91c1c;--warn:#b45309}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif;padding-bottom:30px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:12px 14px 13px;border-radius:0 0 18px 18px}
+.hdr h1{font-size:17px;margin:0 0 2px;font-weight:600}
+.hdr .sub{font-size:12px;opacity:.86}
+main{max-width:800px;margin:auto;padding:10px 12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0}
+h2{font-size:14.5px;margin:0 0 8px;color:var(--acc)}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stat div{background:#f7fafc;border-radius:10px;padding:9px 4px}
+.stat b{display:block;font-size:19px}
+.meta{font-size:12.5px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .name{flex:0 0 42%;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .bar{flex:1;height:10px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--bad);width:0}
+.row .n{flex:0 0 34px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{border-bottom:1px solid var(--line);padding:12px 0}
+.q:last-child{border-bottom:0}
+.qh{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.tag{background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 9px;font-size:11.5px}
+.stem{font-size:14.5px;margin-bottom:8px;overflow-wrap:anywhere}
+.stem svg{display:block;width:100%;height:auto;margin:6px 0}
+.fig{margin:8px 0;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:8px}
+.opt{font-size:13.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;background:#fbfcfe}
+.opt.right{border-color:#9fd8b3;background:#f2fbf5}
+.opt.wrong{border-color:#efb9b9;background:#fdf4f4}
+.sol{background:#f7fafc;border-left:3px solid var(--acc);border-radius:9px;padding:9px 12px;margin-top:8px;font-size:13.5px;overflow-wrap:anywhere}
+.sol p{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--acc2);color:var(--acc)}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.empty{text-align:center;padding:26px 10px;color:var(--muted)}
+</style></head><body>
+<div class="hdr">
+  <h1>错题分析</h1>
+  <div class="sub" id="sub">本机记录 · 按错点排序</div>
+</div>
+<main id="main"></main>
+<script>
+(function(){
+  var STAT='practice_stats_v1';
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function load(){ try{ return JSON.parse(localStorage.getItem(STAT)||'{}'); }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(STAT, JSON.stringify(d)); }catch(e){} }
+  function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise(); }
+
+  function render(){
+    var d=load(), items=Object.keys(d).map(function(k){return d[k];});
+    var done=items.filter(function(x){return x.lastOk===true||x.lastOk===false;});
+    var wrong=items.filter(function(x){return x.lastOk===false;});
+    var right=done.length-wrong.length;
+    var rate=done.length?Math.round(right/done.length*100):0;
+
+    $('sub').textContent=done.length?('已答 '+done.length+' 题 · 正确率 '+rate+'%'):'本机暂无答题记录';
+
+    var h='';
+    h+='<div class="card"><div class="stat">'+
+       '<div><b>'+done.length+'</b><span class="meta">已答</span></div>'+
+       '<div><b style="color:var(--ok)">'+right+'</b><span class="meta">答对</span></div>'+
+       '<div><b style="color:var(--bad)">'+wrong.length+'</b><span class="meta">错题</span></div>'+
+       '<div><b>'+rate+'%</b><span class="meta">正确率</span></div></div>'+
+       '<div class="row2"><a class="btn" href="practice.html?set=mistakes">只练错题（'+wrong.length+'）</a>'+
+       '<a class="btn ghost" href="practice.html">继续刷题</a></div></div>';
+
+    if(!done.length){
+      h+='<div class="card empty">还没有记录。<br>去刷题，做错的题会自动进这里。</div>';
+      $('main').innerHTML=h; return;
+    }
+
+    // 高频错点
+    var byPoint={};
+    wrong.forEach(function(x){
+      var k=(x.point||x.module||'未标注');
+      byPoint[k]=byPoint[k]||{n:0,mods:{}};
+      byPoint[k].n++; byPoint[k].mods[x.module]=(byPoint[k].mods[x.module]||0)+1;
+    });
+    var pts=Object.keys(byPoint).sort(function(a,b){return byPoint[b].n-byPoint[a].n;});
+    var maxn=pts.length?byPoint[pts[0]].n:1;
+    h+='<div class="card"><h2>高频错点（按错题数）</h2>';
+    if(!pts.length) h+='<div class="meta">暂无错题</div>';
+    pts.slice(0,12).forEach(function(k){
+      var v=byPoint[k];
+      h+='<div class="row"><div class="name" title="'+esc(k)+'">'+esc(k)+'</div>'+
+         '<div class="bar"><i style="width:'+Math.round(v.n/maxn*100)+'%"></i></div>'+
+         '<div class="n">'+v.n+'</div></div>';
+    });
+    h+='<div class="meta" style="margin-top:8px">错得最多的前三项就是你要回头补的地方；同类错 3 次以上，直接回「方法精讲」重看套路。</div></div>';
+
+    // 按模块
+    var byMod={};
+    wrong.forEach(function(x){ var m=x.module||'未标注'; byMod[m]=(byMod[m]||0)+1; });
+    var mods=Object.keys(byMod).sort(function(a,b){return byMod[b]-byMod[a];});
+    var maxm=mods.length?byMod[mods[0]]:1;
+    h+='<div class="card"><h2>错题按模块分布</h2>';
+    mods.forEach(function(m){
+      h+='<div class="row"><div class="name">'+esc(m)+'</div>'+
+         '<div class="bar"><i style="width:'+Math.round(byMod[m]/maxm*100)+'%;background:var(--warn)"></i></div>'+
+         '<div class="n">'+byMod[m]+'</div></div>';
+    });
+    h+='</div>';
+
+    // 错题列表
+    h+='<div class="card"><h2>错题明细（最近 '+Math.min(wrong.length,30)+' 题）</h2>';
+    wrong.sort(function(a,b){return (b.ts||0)-(a.ts||0);}).slice(0,30).forEach(function(x){
+      h+='<div class="q"><div class="qh"><span class="tag">'+esc(x.module||'')+'</span>'+
+         (x.point?'<span>'+esc(x.point)+'</span>':'')+
+         '<span style="margin-left:auto">错 '+(x.wrong||1)+' 次</span></div>';
+      h+='<div class="stem">'+x.stem+(x.fig?('<div class="fig">'+x.fig+'</div>'):'')+'</div>';
+      (x.opts||[]).forEach(function(o,i){
+        var L='ABCD'[i], cls='';
+        if(L===x.answer)cls=' right'; else if(L===x.chosen)cls=' wrong';
+        h+='<div class="opt'+cls+'"><b>'+L+'.</b> '+esc(String(o).replace(/^\s*[A-D]\s*[\.、．]\s*/,''))+'</div>';
+      });
+      h+='<div class="meta" style="margin-top:6px">你的答案：<b>'+(x.chosen||'未答')+'</b>　正确答案：<b>'+esc(x.answer)+'</b></div>';
+      h+='<div class="sol">'+(x.sol&&x.sol.length?x.sol.map(function(s){return '<p>'+s+'</p>';}).join(''):'<p>（暂无解析）</p>')+'</div>';
+      h+='<button class="btn line" data-ok="'+esc(x.id)+'" style="margin-top:8px">已掌握，移出错题</button></div>';
+    });
+    h+='</div>';
+
+    h+='<div class="card"><button class="btn line" id="clear">清空全部记录</button></div>';
+
+    $('main').innerHTML=h;
+    typeset();
+
+    [].forEach.call(document.querySelectorAll('button[data-ok]'),function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-ok'), d2=load();
+        if(d2[id]){ d2[id].lastOk=true; save(d2); }
+        render();
+      };
+    });
+    var c=$('clear');
+    if(c) c.onclick=function(){
+      if(!confirm('清空全部答题记录？错题也会一起清掉。'))return;
+      localStorage.removeItem(STAT); render();
+    };
+  }
+
+  render();
+})();
+</script></body></html>
