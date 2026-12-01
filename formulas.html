@@ -298,6 +298,14 @@ main{max-width:800px;margin:auto;padding:10px 12px 16px}
       toc.appendChild(a);
     });
   }
+  // 支持 ?tab=hack|math|ee 直达
+  try{
+    var want=new URLSearchParams(location.search).get('tab');
+    if(want && document.querySelector('.tab[data-f="'+want+'"]')){
+      filter=want;
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on', x.getAttribute('data-f')===want);});
+    }
+  }catch(e){}
   [].forEach.call(document.querySelectorAll('.tab'),function(t){
     t.onclick=function(){
       document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
