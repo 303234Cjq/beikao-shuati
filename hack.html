@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>邪修打法（离线极简版）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#15202e;font:15px/1.7 -apple-system,"PingFang SC",sans-serif;padding-bottom:20px}
+.hdr{background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:14px 15px 15px;border-radius:0 0 18px 18px}
+.hdr h1{font-size:18px;margin:0 0 2px;font-weight:600}
+.hdr .sub{font-size:12.5px;opacity:.85}
+main{max-width:760px;margin:auto;padding:10px 12px}
+.card{background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:13px 15px;margin:10px 0}
+h2{font-size:14.5px;color:#1f4e79;margin:0 0 8px}
+ol,ul{margin:6px 0 0 20px;padding:0}
+li{margin:8px 0}
+li b{display:block;font-size:14.5px;margin-bottom:1px}
+li span{color:#69738a;font-size:13px}
+.tag{display:inline-block;font-size:11.5px;background:#e8f1fa;color:#1f4e79;border-radius:999px;padding:1px 9px;margin-left:6px}
+.note{font-size:12.5px;color:#69738a;margin-top:8px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;background:#1f4e79;color:#fff;text-decoration:none;padding:10px 15px;border-radius:11px;font-size:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px;border-bottom:1px solid #e3e9f0;text-align:left}
+th{color:#69738a;font-size:12.5px;font-weight:600}
+</style></head><body>
+<div class="hdr">
+  <h1>邪修打法</h1>
+  <div class="sub">纯静态极简版 · 不加载任何外部库 · 断网也能开</div>
+</div>
+<main>
+
+<div class="card">
+  <h2>电路邪修 12 条</h2>
+  <ol>
+    <li><b>只刷目标院校近 5 年真题 + 本校期末题</b><span>811 各校差异极大，通用题库只能保底，真题决定你的复习权重。</span></li>
+    <li><b>每题先写三步模板再动笔</b><span>节点法：定参考点→写导纳矩阵→解方程。模板背熟，考场省 5 分钟/题。</span></li>
+    <li><b>狠心放弃冷门章节</b><span>非正弦只背有效值与功率公式；状态方程、磁路、分布参数直接跳过。</span></li>
+    <li><b>一律限时做</b><span>平时不计时，考场必超时。简单题 4 分钟、复杂题 10 分钟。</span></li>
+    <li><b>大题不空，写 KCL/KVL 也拿步骤分</b><span>阅卷按步骤给分，写对参考方向和方程就有分。</span></li>
+    <li><b>动笔先标三样：参考方向、单位、同名端</b><span>这是丢分重灾区，标了能救命。</span></li>
+    <li><b>每道题用功率守恒自检</b><span>电源发出 = 电阻吸收，30 秒验证整题对错。</span></li>
+    <li><b>一阶动态不解微分方程</b><span>三要素法定天下：f(0+)、f(∞)、τ，代公式完事。</span></li>
+    <li><b>戴维南两步走</b><span>先求开路电压，再把独立源置零求等效电阻；含受控源用外加电源法。</span></li>
+    <li><b>三相先化单相</b><span>对称三相取一相算，最后乘 3；不要三相等式硬算。</span></li>
+    <li><b>错题只记一句错因</b><span>不抄题、不做漂亮笔记；"符号写反"比抄一遍题有用十倍。</span></li>
+    <li><b>考场先扫全场</b><span>会做的先做拿稳分，最后 20 分钟再啃难题。</span></li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>数学邪修 8 条</h2>
+  <ol>
+    <li><b>选填 80 分决定生死</b><span>40 分钟内解决，正确率 70% 以上才有 100 分。</span></li>
+    <li><b>选填不会就代特殊值 / 画图 / 排除</b><span>x=0,1,-1、n=2 这类特殊值能秒掉一半抽象题。</span></li>
+    <li><b>证明题只写第一问</b><span>第二问性价比极低，时间留给计算题。</span></li>
+    <li><b>大题按"公式→代入→结果"三步写</b><span>算错也有步骤分，空着是 0 分。</span></li>
+    <li><b>背模板再理解</b><span>30 天不够"从原理推"，先背套路再回头理解。</span></li>
+    <li><b>只刷近 10 年真题的高频题型</b><span>冷门章节不碰，真题重复率高。</span></li>
+    <li><b>错题只记一句错因</b><span>同电路：不抄题，记"等价无穷小用错"。</span></li>
+    <li><b>考前 3 天只背公式表 + 错题</b><span>不做新题，保持手感即可。</span></li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>811 考场时间分配（180 分钟 / 150 分）</h2>
+  <table>
+    <tr><th>部分</th><th>分值</th><th>用时</th></tr>
+    <tr><td>选择 12 题</td><td>60</td><td>40 分钟</td></tr>
+    <tr><td>填空 4 题</td><td>20</td><td>15 分钟</td></tr>
+    <tr><td>计算题</td><td>70</td><td>105 分钟</td></tr>
+    <tr><td>检查</td><td>—</td><td>20 分钟</td></tr>
+  </table>
+  <div class="note">选择+填空占 80 分（53%）——先把这 80 分吃干净，再攻大题。</div>
+</div>
+
+<div class="card">
+  <h2>四个必背模板（考场直接套）</h2>
+  <ul>
+    <li><b>节点法</b>：定参考点 → 写 G·U=Is（自导纳正、互导纳负）→ 解方程 → 回代 → 功率校验</li>
+    <li><b>戴维南</b>：断开待求支路 → 求 Uoc → 独立源置零求 Req → 接回负载</li>
+    <li><b>三要素</b>：f(0+) 用换路定则 → f(∞) 稳态（C 开路、L 短路）→ τ=RC 或 L/Req → 代公式</li>
+    <li><b>三相</b>：判 Y/Δ → 化单相 → 算电流功率 → 乘 3 或 √3 校验</li>
+  </ul>
+  <a class="btn" href="formulas.html?tab=ee">查看完整公式手册</a>
+  <a class="btn" href="practice.html" style="background:#2b6394">去刷题</a>
+</div>
+
+<div class="card">
+  <h2>如果这页也打不开</h2>
+  <div class="note">
+    说明是 github.io 域名当前在你的网络里不通（不是页面问题）。三个办法：<br>
+    ① 刷新几次，或切换 Wi-Fi / 4G；<br>
+    ② 用手机浏览器另存这页到本地，断网也能看；<br>
+    ③ 告诉我，我把关键页做成可下载的单文件版本发你。
+  </div>
+</div>
+
+</main></body></html>
