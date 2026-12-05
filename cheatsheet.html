@@ -91,10 +91,10 @@ summary .meta{font-size:12px;color:var(--muted);white-space:nowrap}
       items.forEach(function(it){
         var ii=m.items.indexOf(it), k=keyOf(mi,ii), on=!!mastered[k];
         var wrap=document.createElement('div'); wrap.className='item'; wrap.setAttribute('data-key',k);
-        wrap.innerHTML='<div class="fx">$'+it.f+'$</div>'+
+        wrap.innerHTML='<div class="fx">'+it.f+'</div>'+
           '<div class="what"><b style="color:#1f4e79">什么意思：</b>'+it.w+'</div>'+
           '<div class="ex"><b>例：</b>'+it.e+'</div>'+
-          '<div class="ans hidden">$'+it.a+'$</div>'+
+          '<div class="ans hidden">'+it.a+'</div>'+
           '<div class="row"><button class="btn ansbtn">看答案</button>'+
           '<button class="btn ok'+(on?' on':'')+'">'+(on?'✓ 已记住':'记住了')+'</button></div>';
         var ans=wrap.querySelector('.ans');

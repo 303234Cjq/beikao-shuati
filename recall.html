@@ -95,7 +95,7 @@ a.btn2.ghost{background:var(--acc2);color:var(--acc)}
     if(!queue.length){ finish(); return; }
     cur=queue.shift();
     $('main').innerHTML='<div class="card"><span class="tag">'+cur.m+'</span>'+
-      '<div class="fx">$'+cur.it.f+'$</div>'+
+      '<div class="fx">'+cur.it.f+'</div>'+
       '<div class="q">先自己想：这条公式是干什么用的？什么时候用？</div>'+
       '<div class="reveal" id="rv"><div class="what"><b style="color:#1f4e79">什么意思：</b>'+cur.it.w+'</div>'+
       '<div class="ex"><b>例：</b>'+cur.it.e+'</div>'+
