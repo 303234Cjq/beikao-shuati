@@ -39,6 +39,10 @@ summary .meta{font-size:12px;color:var(--muted);white-space:nowrap}
 .btn.on{background:var(--ok);color:#fff}
 .note{font-size:12.5px;color:var(--muted);margin-top:6px}
 .hidden{display:none}
+
+/* 公式里的中文按正文字号渲染，避免比正文小一号 */
+mjx-container mjx-mtext, mjx-container mjx-mtext *{font-size:1em!important}
+.fx mjx-container mjx-mtext{font-size:14px!important}
 </style></head><body>
 <div class="hdr">
   <h1>必背公式 · 解释 + 例题</h1>
@@ -62,6 +66,7 @@ summary .meta{font-size:12px;color:var(--muted);white-space:nowrap}
   function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function keyOf(mi,ii){ return data[mi].m+'#'+ii; }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mastered)); }catch(e){} }
+  function bold(s){ return String(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
   function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise(); }
 
   function totalItems(){ return data.reduce(function(a,m){return a+m.items.length;},0); }
@@ -92,7 +97,7 @@ summary .meta{font-size:12px;color:var(--muted);white-space:nowrap}
         var ii=m.items.indexOf(it), k=keyOf(mi,ii), on=!!mastered[k];
         var wrap=document.createElement('div'); wrap.className='item'; wrap.setAttribute('data-key',k);
         wrap.innerHTML='<div class="fx">'+it.f+'</div>'+
-          '<div class="what"><b style="color:#1f4e79">什么意思：</b>'+it.w+'</div>'+
+          '<div class="what"><b style="color:#1f4e79">什么意思：</b>'+bold(it.w)+'</div>'+
           '<div class="ex"><b>例：</b>'+it.e+'</div>'+
           '<div class="ans hidden">'+it.a+'</div>'+
           '<div class="row"><button class="btn ansbtn">看答案</button>'+

@@ -43,6 +43,10 @@ main{max-width:760px;margin:auto;padding:12px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 a.btn2{display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;border-radius:11px;padding:11px;font-size:14px}
 a.btn2.ghost{background:var(--acc2);color:var(--acc)}
+
+/* 公式里的中文按正文字号渲染，避免比正文小一号 */
+mjx-container mjx-mtext, mjx-container mjx-mtext *{font-size:1em!important}
+.fx mjx-container mjx-mtext{font-size:14px!important}
 </style></head><body>
 <div class="hdr">
   <div class="row"><h1>抽卡自测</h1><span class="meta" id="cnt">—</span></div>
@@ -66,6 +70,7 @@ a.btn2.ghost{background:var(--acc2);color:var(--acc)}
   try{ mastered=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
   var $=function(id){return document.getElementById(id);};
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mastered)); }catch(e){} }
+  function bold(s){ return String(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
   function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise(); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 
