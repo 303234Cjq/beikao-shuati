@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>必背公式 · 解释 + 例题</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--warn:#b45309}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif;padding-bottom:20px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:12px 14px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(31,78,121,.2)}
+.hdr h1{font-size:17px;margin:0 0 2px;font-weight:600}
+.hdr .sub{font-size:12px;opacity:.86}
+.tabs{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:var(--acc);font-weight:600}
+.search{margin-top:9px;width:100%;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px}
+.bar{height:5px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:#8fe3a8;width:0}
+main{max-width:820px;margin:auto;padding:10px 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{padding:12px 14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:15px}
+summary .meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.item{padding:11px 14px;border-top:1px solid var(--line)}
+.fx{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:9px 11px;overflow-x:auto;font-size:13.5px}
+.fx mjx-container{max-width:100%!important;overflow-x:auto}
+.what{font-size:13.5px;color:#33405a;margin-top:7px}
+.ex{margin-top:8px;font-size:13.5px;background:#fffaf0;border-left:3px solid #d9a13b;border-radius:8px;padding:8px 11px}
+.ex b{font-size:12.5px;color:var(--warn)}
+.ans{margin-top:6px;font-size:13.5px;background:#f2fbf5;border-left:3px solid var(--ok);border-radius:8px;padding:8px 11px}
+.ans.hidden{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--acc2);color:var(--acc);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn.ok{background:#e8f5ec;color:var(--ok)}
+.btn.on{background:var(--ok);color:#fff}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.hidden{display:none}
+</style></head><body>
+<div class="hdr">
+  <h1>必背公式 · 解释 + 例题</h1>
+  <div class="sub" id="sub">加载中…</div>
+  <div class="tabs">
+    <button class="tab on" data-f="all">全部</button>
+    <button class="tab" data-f="math">数学二</button>
+    <button class="tab" data-f="ee">811 电路</button>
+  </div>
+  <input class="search" id="q" placeholder="搜：行列式 / 戴维南 / 三要素 / 泰勒…">
+  <div class="bar"><i id="prog"></i></div>
+</div>
+<main id="main"></main>
+<script>
+(function(){
+  var KEY='cheatsheet_mastery_v1';
+  var data=[], filter='all', kw='', mastered={};
+  try{ mastered=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function keyOf(mi,ii){ return data[mi].m+'#'+ii; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mastered)); }catch(e){} }
+  function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise(); }
+
+  function totalItems(){ return data.reduce(function(a,m){return a+m.items.length;},0); }
+  function masteredCount(){ return Object.keys(mastered).filter(function(k){return mastered[k];}).length; }
+  function renderProgress(){
+    var t=totalItems(), n=masteredCount();
+    $('prog').style.width=(t?Math.round(n/t*100):0)+'%';
+    $('sub').textContent=t?('共 '+data.length+' 个模块 · '+t+' 条 · 已掌握 '+n+'/'+t):'加载中…';
+  }
+
+  function render(){
+    var main=$('main'); main.innerHTML='';
+    var shown=0;
+    data.forEach(function(m,mi){
+      if(filter!=='all' && m.s!==filter) return;
+      var items=m.items.filter(function(it){
+        if(!kw) return true;
+        var blob=(it.f+' '+it.w+' '+it.e+' '+it.a).toLowerCase();
+        return blob.indexOf(kw)>=0;
+      });
+      if(!items.length) return;
+      shown++;
+      var dn=0; items.forEach(function(it){ var k=keyOf(mi,m.items.indexOf(it)); if(mastered[k]) dn++; });
+      var d=document.createElement('details');
+      if(shown<=2) d.open=true;
+      d.innerHTML='<summary><b>'+esc(m.m)+'</b><span class="meta">'+items.length+' 条 · 已记 '+dn+'</span></summary>';
+      items.forEach(function(it){
+        var ii=m.items.indexOf(it), k=keyOf(mi,ii), on=!!mastered[k];
+        var wrap=document.createElement('div'); wrap.className='item'; wrap.setAttribute('data-key',k);
+        wrap.innerHTML='<div class="fx">$'+it.f+'$</div>'+
+          '<div class="what"><b style="color:#1f4e79">什么意思：</b>'+it.w+'</div>'+
+          '<div class="ex"><b>例：</b>'+it.e+'</div>'+
+          '<div class="ans hidden">$'+it.a+'$</div>'+
+          '<div class="row"><button class="btn ansbtn">看答案</button>'+
+          '<button class="btn ok'+(on?' on':'')+'">'+(on?'✓ 已记住':'记住了')+'</button></div>';
+        var ans=wrap.querySelector('.ans');
+        wrap.querySelector('.ansbtn').onclick=function(){
+          ans.classList.toggle('hidden');
+          this.textContent=ans.classList.contains('hidden')?'看答案':'收起答案';
+        };
+        wrap.querySelector('.btn.ok').onclick=function(){
+          mastered[k]=!mastered[k];
+          this.classList.toggle('on',mastered[k]);
+          this.textContent=mastered[k]?'✓ 已记住':'记住了';
+          save(); renderProgress();
+          var sum=d.querySelector('summary .meta');
+          if(sum){ var dn2=0; m.items.forEach(function(x,j){ if(mastered[keyOf(mi,j)]) dn2++; }); sum.textContent=m.items.length+' 条 · 已记 '+dn2; }
+        };
+        d.appendChild(wrap);
+      });
+      main.appendChild(d);
+    });
+    if(!shown) main.innerHTML='<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:#69738a">没有匹配内容</div>';
+    typeset(); renderProgress();
+  }
+
+  fetch('cheatsheet.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    data=(d.modules||[]); render();
+  }).catch(function(e){
+    $('sub').textContent='数据加载失败：'+e.message;
+  });
+
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){
+    t.onclick=function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on'); filter=t.getAttribute('data-f'); render();
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+  });
+  $('q').addEventListener('input',function(){ kw=this.value.trim().toLowerCase(); render(); });
+})();
+</script></body></html>
