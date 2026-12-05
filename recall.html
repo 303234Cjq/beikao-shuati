@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>抽卡自测 · 必背公式</title>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#15202e;--muted:#69738a;--line:#e3e9f0;--acc:#1f4e79;--acc2:#e8f1fa;--ok:#1a7f45;--bad:#b91c1c;--warn:#b45309}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif;padding-bottom:96px}
+.hdr{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1f4e79,#2b6394);color:#fff;padding:11px 14px 12px;border-radius:0 0 18px 18px}
+.hdr .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hdr h1{font-size:16px;margin:0;font-weight:600}
+.hdr .meta{font-size:12px;opacity:.86}
+.tabs{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:var(--acc);font-weight:600}
+.bar{height:5px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:#8fe3a8;width:0}
+main{max-width:760px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px;margin:10px 0}
+.tag{display:inline-block;font-size:11.5px;background:var(--acc2);color:var(--acc);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.fx{font-size:16px;overflow-x:auto;padding:6px 0 10px}
+.fx mjx-container{max-width:100%!important;overflow-x:auto}
+.q{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.reveal{display:none;margin-top:6px;border-top:1px dashed var(--line);padding-top:10px}
+.reveal.on{display:block}
+.what{font-size:14px;margin-bottom:8px}
+.ex{font-size:13.5px;background:#fffaf0;border-left:3px solid #d9a13b;border-radius:8px;padding:9px 11px}
+.ans{margin-top:8px;font-size:13.5px;background:#f2fbf5;border-left:3px solid var(--ok);border-radius:8px;padding:9px 11px}
+.acts{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.98);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{border:0;border-radius:11px;padding:13px 10px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.btn.reveal-b{background:var(--acc);color:#fff;grid-column:1/-1}
+.btn.no{background:#fdecec;color:var(--bad)}
+.btn.yes{background:#e8f5ec;color:var(--ok)}
+.hide{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:8px 0}
+.res div{background:#f7fafc;border-radius:10px;padding:9px 4px}
+.res b{display:block;font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+a.btn2{display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;border-radius:11px;padding:11px;font-size:14px}
+a.btn2.ghost{background:var(--acc2);color:var(--acc)}
+</style></head><body>
+<div class="hdr">
+  <div class="row"><h1>抽卡自测</h1><span class="meta" id="cnt">—</span></div>
+  <div class="tabs">
+    <button class="tab on" data-f="all">全部</button>
+    <button class="tab" data-f="math">数学二</button>
+    <button class="tab" data-f="ee">811 电路</button>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+<main id="main"><div class="empty">加载中…</div></main>
+<div class="acts" id="acts">
+  <button class="btn reveal-b" id="revealBtn">想好了，看意思</button>
+  <button class="btn no hide" id="noBtn">没记住</button>
+  <button class="btn yes hide" id="yesBtn">记住了</button>
+</div>
+<script>
+(function(){
+  var KEY='cheatsheet_mastery_v1';
+  var data=[], queue=[], cur=null, filter='all', mastered={}, stat={yes:0,no:0,done:0};
+  try{ mastered=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  var $=function(id){return document.getElementById(id);};
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mastered)); }catch(e){} }
+  function typeset(){ if(window.MathJax&&MathJax.typesetPromise) MathJax.typesetPromise(); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  function buildQueue(){
+    queue=[];
+    data.forEach(function(m){
+      if(filter!=='all' && m.s!==filter) return;
+      m.items.forEach(function(it,i){
+        queue.push({m:m.m, s:m.s, k:m.m+'#'+i, it:it, mastered:!!mastered[m.m+'#'+i]});
+      });
+    });
+    // 未记住的排前面，然后打乱
+    var fresh=queue.filter(function(x){return !x.mastered;});
+    var known=queue.filter(function(x){return x.mastered;});
+    queue=shuffle(fresh).concat(shuffle(known));
+    stat={yes:0,no:0,done:0};
+  }
+
+  function total(){ return (filter==='all')? data.reduce(function(a,m){return a+m.items.length;},0) : data.filter(function(m){return m.s===filter;}).reduce(function(a,m){return a+m.items.length;},0); }
+  function updHdr(){
+    var t=total(), done=Object.keys(mastered).filter(function(k){return mastered[k];}).length;
+    $('cnt').textContent='本轮 '+stat.done+'/'+t+' · 已掌握 '+done+'/'+t;
+    $('prog').style.width=(t?Math.round(done/t*100):0)+'%';
+  }
+
+  function show(){
+    if(!queue.length){ finish(); return; }
+    cur=queue.shift();
+    $('main').innerHTML='<div class="card"><span class="tag">'+cur.m+'</span>'+
+      '<div class="fx">$'+cur.it.f+'$</div>'+
+      '<div class="q">先自己想：这条公式是干什么用的？什么时候用？</div>'+
+      '<div class="reveal" id="rv"><div class="what"><b style="color:#1f4e79">什么意思：</b>'+cur.it.w+'</div>'+
+      '<div class="ex"><b>例：</b>'+cur.it.e+'</div>'+
+      '<div class="ans">$'+cur.it.a+'$</div></div></div>';
+    $('revealBtn').classList.remove('hide');
+    $('noBtn').classList.add('hide'); $('yesBtn').classList.add('hide');
+    typeset(); updHdr();
+  }
+
+  $('revealBtn').onclick=function(){
+    $('rv').classList.add('on');
+    this.classList.add('hide');
+    $('noBtn').classList.remove('hide'); $('yesBtn').classList.remove('hide');
+    typeset();
+  };
+  $('yesBtn').onclick=function(){ mark(true); };
+  $('noBtn').onclick=function(){ mark(false); };
+
+  function mark(ok){
+    if(!cur) return;
+    stat.done++;
+    if(ok){ stat.yes++; mastered[cur.k]=true; save(); }
+    else{
+      stat.no++; mastered[cur.k]=false; save();
+      // 没记住：隔 4 张后再出现
+      var pos=Math.min(4, queue.length);
+      queue.splice(pos,0,cur);
+    }
+    if(queue.length) show(); else finish();
+  }
+
+  function finish(){
+    var yes=stat.yes, no=stat.no, t=yes+no;
+    var rate=t?Math.round(yes/t*100):0;
+    $('main').innerHTML='<div class="card"><b>本轮结束</b>'+
+      '<div class="res"><div><b>'+yes+'</b><span class="meta">记住</span></div>'+
+      '<div><b style="color:#b91c1c">'+no+'</b><span class="meta">没记住</span></div>'+
+      '<div><b>'+rate+'%</b><span class="meta">记住率</span></div></div>'+
+      '<div class="meta">没记住的已排到队尾，再点一轮会把它们先抽出来。</div>'+
+      '<div class="row2"><button class="btn2" id="again">再来一轮</button>'+
+      '<a class="btn2 ghost" href="cheatsheet.html">看完整清单</a></div></div>';
+    $('revealBtn').classList.add('hide'); $('noBtn').classList.add('hide'); $('yesBtn').classList.add('hide');
+    $('again').onclick=function(){ buildQueue(); show(); };
+    updHdr();
+  }
+
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){
+    t.onclick=function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on'); filter=t.getAttribute('data-f'); buildQueue(); show();
+    };
+  });
+
+  fetch('cheatsheet.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    data=d.modules||[]; buildQueue(); show();
+  }).catch(function(e){
+    $('main').innerHTML='<div class="empty">数据加载失败：'+e.message+'</div>';
+  });
+})();
+</script></body></html>
